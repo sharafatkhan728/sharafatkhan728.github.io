@@ -17,7 +17,9 @@ export const theme = {
       gallery: "#FB7185",
       updates: "#22D3EE",
       contact: "#22D3EE",
-      kalima: "#16A34A", // TEMPORARY: Quran Kalima logo se exact shade milega
+      kalima: "#2F9E4F", // logo ke green se thoda chamakdaar
+      kalimaDeep: "#103F1B", // logo ka exact green
+      kalimaGold: "#F8D080", // logo ka exact gold
     },
   },
   fonts: {

@@ -1,0 +1,93 @@
+---
+import { Image } from "astro:assets";
+import { site } from "../config/site.js";
+import StatStrip from "./StatStrip.astro";
+import Hero3D from "./Hero3D.astro";
+
+const found = import.meta.glob("../assets/images/hero.{jpg,jpeg,png,webp,avif}", { eager: true, import: "default" });
+const hero: any = Object.values(found)[0];
+const [first, ...rest] = site.name.split(" ");
+---
+<section id="home" class="hero" data-section style={`--focus: ${site.heroFocus ?? "50% 30%"}`}>
+  <div class="hero-media">
+    {hero ? (
+      <Image src={hero} alt="Portrait of Sharafatulla Khan" widths={[480, 768, 1100, 1600, 2200]} sizes="100vw" format="webp" quality={78} loading="eager" fetchpriority="high" />
+    ) : (
+      <div class="hero-fallback"></div>
+    )}
+  </div>
+  <div class="hero-shade"></div>
+  {site.hero3d !== false && <Hero3D />}
+
+  <div class="container hero-content">
+    <h1 class="name">
+      <span class="line"><span class="line-in">{first}</span></span>
+      <span class="line"><span class="line-in">{rest.join(" ")}</span></span>
+    </h1>
+    <p class="role" data-reveal>{site.title}</p>
+    <p class="tagline" data-reveal>{site.tagline}</p>
+    <div class="cta" data-reveal>
+      <a class="btn primary" href="/#journey">View my journey</a>
+      <a class="btn" href="/#contact">Contact</a>
+      <a class="btn ghost" href={site.resumePath} download>Download resume</a>
+    </div>
+    <StatStrip />
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  const reveal = () => {
+    if (reduce) { root.classList.add("revealed"); return; }
+    try {
+      const tl = gsap.timeline();
+      tl.fromTo(".line-in", { yPercent: 110 }, { yPercent: 0, duration: 1.15, ease: "power4.out", stagger: 0.14 })
+        .fromTo("[data-reveal]", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.12 }, "-=0.6");
+    } catch { root.classList.add("revealed"); }
+    setTimeout(() => root.classList.add("revealed"), 6000);
+  };
+  if ((window as any).__ready) reveal();
+  else window.addEventListener("site:ready", reveal, { once: true });
+
+  // Halka parallax on the photo (only while hero is on screen)
+  const img = document.querySelector(".hero-media img") as HTMLElement | null;
+  if (img && !reduce) {
+    let t = false;
+    window.addEventListener("scroll", () => {
+      if (t) return;
+      t = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight * 1.2) img.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(1.08)`;
+        t = false;
+      });
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--bg); }
+  .hero-media, .hero-shade { position: absolute; inset: 0; }
+  .hero-media { z-index: 0; overflow: hidden; }
+  .hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transform: scale(1.08); will-change: transform; }
+  .hero-fallback { position: absolute; inset: 0; background: radial-gradient(60% 60% at 75% 35%, rgba(34, 211, 238, 0.18), transparent 70%), radial-gradient(50% 50% at 20% 80%, rgba(139, 92, 246, 0.14), transparent 70%), var(--bg); }
+  .hero-shade { z-index: 1; background: linear-gradient(0deg, var(--bg) 0%, rgba(5, 7, 13, 0.88) 40%, rgba(5, 7, 13, 0.25) 100%); }
+
+  .hero-content { position: relative; z-index: 3; padding-top: 7rem; display: flex; flex-direction: column; align-items: flex-start; }
+  .name { font-weight: 600; font-size: clamp(3.1rem, 15vw, 9rem); letter-spacing: -0.035em; line-height: 0.92; }
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .line-in { display: block; }
+  .role { margin: 1.4rem 0 0; font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.1rem, 4.4vw, 1.6rem); color: var(--accent-home); }
+  .tagline { margin: 0.7rem 0 0; max-width: 46ch; color: var(--muted); font-size: clamp(1rem, 3.6vw, 1.15rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero-content :global(.stats) { width: 100%; margin-top: 3rem; }
+
+  @media (min-width: 960px) {
+    .hero { align-items: center; }
+    .hero-shade { background: linear-gradient(90deg, rgba(5, 7, 13, 0.94) 0%, rgba(5, 7, 13, 0.62) 42%, rgba(5, 7, 13, 0.1) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 32%); }
+    .hero-content { padding-top: 8rem; padding-bottom: 2rem; }
+    .hero-content :global(.stats) { max-width: 720px; }
+  }
+</style>

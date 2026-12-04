@@ -1,0 +1,5 @@
+[
+  { "label": "Years of experience", "prefix": "~", "value": 4, "suffix": " years" },
+  { "label": "GATE All-India Rank", "prefix": "AIR ", "value": 224 },
+  { "label": "M.Tech, Materials Science", "text": "IIT Kanpur" }
+]

@@ -9,4 +9,7 @@ export const site = {
     "Portfolio of Sharafatulla Khan, Mechanical Design Engineer (R&D) in medical devices: product design, validation and simulation.",
   url: "https://sharafatkhan728.github.io",
   location: "Surat, Gujarat",
+  heroFocus: "65% 20%", // photo ka kaunsa hissa dikhe (x% y%)
+  hero3d: true, // 3D model band karna ho to false
+  resumePath: "/resume/Sharafat_Resume.pdf",
 };

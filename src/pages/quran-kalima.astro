@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+
+const found = import.meta.glob("../assets/images/kalima-logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
+const logo: any = Object.values(found)[0];
+---
+<Base title="Quran Kalima | Sharafatulla Khan" current="kalima" description="Quran Kalima, a Quran-learning app developed by Sharafatulla Khan.">
+  <section class="kalima">
+    <div class="container">
+      {logo && <Image src={logo} alt="Quran Kalima logo" width={320} height={320} class="logo" />}
+      <h1>Quran Kalima</h1>
+      <p>Temporary page. Poora page (screenshots, description, link) milestone M5 mein banega.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kalima { min-height: 100svh; display: grid; align-items: center; padding: 7rem 0 4rem; background: radial-gradient(70% 55% at 50% 10%, var(--accent-kalimaDeep), transparent 70%), #000; }
+  .container { text-align: center; }
+  .kalima :global(.logo) { width: min(320px, 70vw); height: auto; border-radius: 28px; box-shadow: 0 0 60px -10px var(--accent-kalima); margin: 0 auto 2rem; }
+  h1 { font-size: clamp(2.2rem, 8vw, 4rem); letter-spacing: -0.02em; color: var(--accent-kalimaGold); }
+  p { color: var(--muted); }
+</style>

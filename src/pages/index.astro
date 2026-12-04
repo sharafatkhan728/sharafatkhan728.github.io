@@ -1,42 +1,35 @@
 ---
 import Base from "../layouts/Base.astro";
-import { site } from "../config/site.js";
-import { theme } from "../config/theme.js";
-import experience from "../content/experience.json";
-import education from "../content/education.json";
-import achievements from "../content/achievements.json";
-import skills from "../content/skills.json";
+import Hero from "../components/Hero.astro";
 
-const sections = Object.keys(theme.colors.accent);
+// TEMPORARY placeholders: har section M3-M6 mein asli content ke saath banega
+const stubs = [
+  { id: "about", label: "About" },
+  { id: "journey", label: "Career Journey" },
+  { id: "education", label: "Education" },
+  { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
+  { id: "research", label: "Research & Innovation" },
+  { id: "achievements", label: "Achievements & Certifications" },
+  { id: "gallery", label: "Gallery" },
+  { id: "updates", label: "Latest Updates" },
+  { id: "contact", label: "Contact" },
+];
 ---
-<Base>
-  <main class="wrap">
-    <p class="eyebrow">M1 skeleton: theme + content system check</p>
-    <h1>{site.name}</h1>
-    <p class="title">{site.title}</p>
-    <p class="tag">{site.tagline}</p>
-
-    <ul class="chips">
-      {sections.map((s) => (
-        <li style={`--c: var(--accent-${s})`}><span></span>{s}</li>
-      ))}
-    </ul>
-
-    <p class="count">
-      experience: {experience.length} | education: {education.length} |
-      achievements: {achievements.achievements.length} | skill groups: {skills.length}
-    </p>
-  </main>
+<Base current="home">
+  <Hero />
+  {stubs.map((s) => (
+    <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
+      <div class="container">
+        <h2>{s.label}</h2>
+        <p>Temporary placeholder. Is section ka asli content aane wale milestone mein judega.</p>
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>
-  .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.25rem; }
-  .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.5rem; }
-  h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); }
-  .title { font-size: 1.25rem; color: var(--accent-home); margin: 0.75rem 0 0; }
-  .tag { color: var(--muted); max-width: 52ch; }
-  .chips { list-style: none; padding: 0; margin: 2rem 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .chips li { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; background: var(--surface); border-radius: 999px; font-family: var(--font-mono); font-size: 0.8rem; }
-  .chips span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-  .count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .stub { min-height: 60svh; display: flex; align-items: center; border-top: 1px solid rgba(230, 237, 247, 0.08); }
+  .stub h2 { font-size: clamp(1.8rem, 6vw, 3.2rem); letter-spacing: -0.02em; padding-left: 1rem; border-left: 3px solid var(--c); }
+  .stub p { color: var(--muted); max-width: 48ch; }
 </style>

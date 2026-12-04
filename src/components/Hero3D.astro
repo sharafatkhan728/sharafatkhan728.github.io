@@ -1,0 +1,117 @@
+---
+---
+<div class="hero3d" id="hero3d" aria-hidden="true"><canvas id="hero3d-canvas"></canvas></div>
+
+<script>
+  const wrap = document.getElementById("hero3d");
+  const canvas = document.getElementById("hero3d-canvas") as HTMLCanvasElement | null;
+  const nav: any = navigator;
+  const small = window.innerWidth < 768;
+  const cores = nav.hardwareConcurrency ?? 4;
+  const good =
+    !!wrap && !!canvas &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !nav.connection?.saveData &&
+    cores >= (small ? 6 : 4) &&
+    (nav.deviceMemory ?? 8) >= 4;
+
+  let started = false;
+  const start = async () => {
+    if (started || !good || !wrap || !canvas) return;
+    started = true;
+    try {
+      const THREE: any = await import("three");
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+      camera.position.set(0, 0, 6.2);
+      const group = new THREE.Group();
+      scene.add(group);
+      scene.add(new THREE.HemisphereLight(0xcfeaff, 0x1a1030, 1.2));
+      const key = new THREE.DirectionalLight(0x9be7ff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x8b5cf6, 1.4); rim.position.set(-4, -1, -3); scene.add(rim);
+
+      // Real model (public/models/hero-valve.glb), warna temporary wireframe
+      let model: any = null;
+      try {
+        const url = import.meta.env.BASE_URL + "models/hero-valve.glb";
+        const head = await fetch(url, { method: "HEAD" });
+        const type = head.headers.get("content-type") || "";
+        if (head.ok && !type.includes("text/html")) {
+          const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+          const gltf = await new GLTFLoader().loadAsync(url);
+          model = gltf.scene;
+        }
+      } catch {}
+      if (!model) {
+        // PLACEHOLDER: stent-jaisa wireframe, jab tak aapki GLB file na aaye
+        const geo = new THREE.CylinderGeometry(0.9, 0.9, 2.6, 14, 18, true);
+        const mat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true, transparent: true, opacity: 0.55 });
+        model = new THREE.Mesh(geo, mat);
+      }
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.sub(center);
+      group.scale.setScalar(2.6 / Math.max(size.x, size.y, size.z));
+      group.rotation.z = 0.35;
+      group.add(model);
+
+      const resize = () => {
+        const r = wrap.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height;
+        camera.updateProjectionMatrix();
+      };
+      new ResizeObserver(resize).observe(wrap);
+      resize();
+
+      let px = 0, py = 0;
+      if (matchMedia("(pointer: fine)").matches) {
+        window.addEventListener("pointermove", (e) => {
+          px = e.clientX / window.innerWidth - 0.5;
+          py = e.clientY / window.innerHeight - 0.5;
+        }, { passive: true });
+      }
+
+      let visible = true, raf = 0, last = performance.now();
+      const frame = (now: number) => {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        group.rotation.y += dt * 0.45;
+        group.rotation.x += (py * 0.3 - group.rotation.x) * 0.05;
+        group.position.x += (px * 0.2 - group.position.x) * 0.05;
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(frame);
+      };
+      const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(wrap);
+      document.addEventListener("visibilitychange", kick);
+      kick();
+      wrap.classList.add("ready");
+    } catch (err) {
+      console.warn("3D skip hua:", err);
+    }
+  };
+
+  const go = () => {
+    if ("requestIdleCallback" in window) (window as any).requestIdleCallback(start, { timeout: 2500 });
+    else setTimeout(start, 800);
+  };
+  if ((window as any).__ready) go();
+  else window.addEventListener("site:ready", go, { once: true });
+</script>
+
+<style>
+  .hero3d { position: absolute; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; right: 4%; top: 50%; width: min(38vw, 560px); aspect-ratio: 1; translate: 0 -50%; }
+  .hero3d:global(.ready) { opacity: 1; }
+  canvas { width: 100%; height: 100%; display: block; }
+  @media (max-width: 959px) {
+    .hero3d { right: -8%; top: 14%; width: min(62vw, 320px); translate: none; }
+    .hero3d:global(.ready) { opacity: 0.8; }
+  }
+</style>

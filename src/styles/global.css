@@ -8,3 +8,21 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+/* ---- M2 additions ---- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html.menu-open { overflow: hidden; }
+.container { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 400; background: var(--surface); padding: 0.6rem 1rem; border-radius: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; border: 1px solid rgba(230, 237, 247, 0.28); color: var(--text); text-decoration: none; font-weight: 500; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+.btn:hover { border-color: var(--accent-home); box-shadow: 0 0 24px -6px var(--accent-home); transform: translateY(-1px); }
+.btn.primary { background: var(--accent-home); border-color: var(--accent-home); color: #04131a; font-weight: 600; }
+.btn.primary:hover { box-shadow: 0 0 32px -4px var(--accent-home); }
+.btn.ghost { border-color: transparent; color: var(--muted); }
+.js [data-reveal] { opacity: 0; }
+.js .line-in { transform: translateY(110%); }
+.revealed [data-reveal] { opacity: 1 !important; transform: none !important; }
+.revealed .line-in { transform: none !important; }

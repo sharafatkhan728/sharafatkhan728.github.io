@@ -3,10 +3,12 @@ import "@fontsource-variable/sora";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
+import Loader from "../components/Loader.astro";
+import Navbar from "../components/Navbar.astro";
 import { theme } from "../config/theme.js";
 import { site } from "../config/site.js";
 
-const { title = `${site.name} | ${site.title}`, description = site.description } = Astro.props;
+const { title = `${site.name} | ${site.title}`, description = site.description, current = "home" } = Astro.props;
 
 const vars = [
   `--bg:${theme.colors.bg}`,
@@ -24,12 +26,26 @@ const vars = [
 <html lang="en" style={vars}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" content={theme.colors.bg} />
     <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
-    <slot />
+    <Loader />
+    <a class="skip" href="#main">Skip to content</a>
+    <Navbar current={current} />
+    <main id="main"><slot /></main>
+    <script>
+      import Lenis from "lenis";
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) {
+        const lenis = new Lenis({ lerp: 0.1 });
+        (window as any).__lenis = lenis;
+        const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+      }
+    </script>
   </body>
 </html>
