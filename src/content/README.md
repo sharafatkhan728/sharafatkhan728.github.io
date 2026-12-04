@@ -49,3 +49,14 @@ src/assets/images/journey/<id>.jpg  (diploma, be, award, cloudxfox, gate, mtech,
   git add -A
   git commit -m "kya badla"
   git push
+
+## updates.json  (Latest Updates)
+Khaali [] = section live site par nahi dikhta. Nayi post:
+
+  { "date": "2026-12-04", "title": "Chhota title", "text": "Ek-do line.", "link": "https://... (optional)", "linkLabel": "Read more" }
+
+Sabse nayi 6 posts dikhti hain.
+
+## kalima.json  (Quran Kalima page)
+Naam, tagline, intro, 8 features, aur screenshots ki list yahin se aati hai.
+Screenshots: src/assets/images/kalima/<file>.jpeg, logo: src/assets/images/kalima-logo.png

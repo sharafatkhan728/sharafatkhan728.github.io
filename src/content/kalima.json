@@ -1,0 +1,29 @@
+{
+  "status": "DRAFT: screenshots se likha gaya. Aap edit karke approve karoge.",
+  "name": "Quran Kalima",
+  "tagline": "Learn the Quran word by word.",
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.qurankalima.app",
+  "intro": [
+    "Quran Kalima is a Quran-learning app that I developed. It combines a Mushaf-style reader with word-by-word meanings, vocabulary flashcards and progress tracking."
+  ],
+  "features": [
+    { "title": "Mushaf mode, light and dark", "text": "Read in a Mushaf-style layout with light and dark themes, keeping the original text formatting and word breaks." },
+    { "title": "Script styles and Quranic fonts", "text": "Switch between Standard and Ruq'ah scripts, and choose from several calligraphy styles and modern typefaces." },
+    { "title": "Word-by-word meanings", "text": "Meanings sit under each Arabic word, with colour-coded words that are easier to read." },
+    { "title": "Know it? Watch it fade.", "text": "Long-press a word you know to hide its meaning, and long-press again to bring it back." },
+    { "title": "Vocabulary you can sort", "text": "Swipe words into Known and Unknown, and see how many times each word appears in the Quran." },
+    { "title": "Flashcards", "text": "Practise with flashcards that show the root, the translation and a Quranic example. Swipe to mark a word Known or Unknown, with undo for the last swipe." },
+    { "title": "Morphology (Sarf)", "text": "Follow a word step by step from its root to its Quranic form." },
+    { "title": "Progress you can see", "text": "Track how much of the Quran's vocabulary you know, with session points, a coverage curve over time and a progress ring on every surah." }
+  ],
+  "screens": [
+    { "file": "surah-fonts", "caption": "Surah, Juz and Manzil views with progress rings", "alt": "Surah list in light and dark themes" },
+    { "file": "mushaf-themes", "caption": "Mushaf mode in light and dark", "alt": "Mushaf mode shown in light and dark themes" },
+    { "file": "script-styles", "caption": "Standard and Ruq'ah scripts", "alt": "Word-by-word reading with script style options" },
+    { "file": "fade-known-words", "caption": "Long-press to hide a known word's meaning", "alt": "Long-pressing a known word to hide its meaning" },
+    { "file": "word-sarf", "caption": "Morphological derivation (Sarf) of a word", "alt": "Step-by-step morphological derivation of a Quranic word" },
+    { "file": "vocabulary-swipe", "caption": "Swipe to sort vocabulary", "alt": "Vocabulary list with swipe gestures" },
+    { "file": "flashcards", "caption": "Flashcards with root and translation", "alt": "Flashcard showing root, translation and Quranic example" },
+    { "file": "progress-report", "caption": "Progress report", "alt": "Session summary and vocabulary coverage chart" }
+  ]
+}

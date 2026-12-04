@@ -9,14 +9,9 @@ import Skills from "../components/Skills.astro";
 import Research from "../components/Research.astro";
 import Achievements from "../components/Achievements.astro";
 import Gallery from "../components/Gallery.astro";
+import Updates from "../components/Updates.astro";
+import KalimaTeaser from "../components/KalimaTeaser.astro";
 import Lightbox from "../components/Lightbox.astro";
-import { show } from "../lib/sections.js";
-
-// TEMPORARY placeholders: Updates (M5) aur Contact (M6) abhi banne baaki hain
-const later = [
-  { id: "updates", label: "Latest Updates", on: show.updates },
-  { id: "contact", label: "Contact", on: true },
-].filter((s) => s.on);
 ---
 <Base current="home">
   <Hero />
@@ -28,11 +23,12 @@ const later = [
   <Research />
   <Achievements />
   <Gallery />
-  {later.map((s) => (
-    <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
-      <div class="container"><h2>{s.label}</h2><p>Temporary placeholder. Asli content aane wale milestone mein judega.</p></div>
-    </section>
-  ))}
+  <Updates />
+  <KalimaTeaser />
+  <!-- TEMPORARY placeholder: Contact M6 mein banega -->
+  <section id="contact" class="stub" data-section style="--c: var(--accent-contact)">
+    <div class="container"><h2>Contact</h2><p>Temporary placeholder. Contact form, email aur social links M6 mein judenge.</p></div>
+  </section>
   <Lightbox />
 </Base>
 

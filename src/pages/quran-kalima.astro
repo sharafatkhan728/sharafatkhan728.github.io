@@ -1,24 +1,129 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Lightbox from "../components/Lightbox.astro";
+import k from "../content/kalima.json";
 
-const found = import.meta.glob("../assets/images/kalima-logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
-const logo: any = Object.values(found)[0];
+const logos = import.meta.glob("../assets/images/kalima-logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
+const logo: any = Object.values(logos)[0];
+const shots = import.meta.glob("../assets/images/kalima/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const byName: Record<string, any> = {};
+Object.entries(shots).forEach(([p, m]) => { byName[(p.split("/").pop() ?? "").split(".")[0]] = m; });
+const screens = await Promise.all(
+  (k.screens as any[]).filter((s) => byName[s.file]).map(async (s) => ({
+    ...s, src: byName[s.file], full: (await getImage({ src: byName[s.file], width: 1400, format: "webp" })).src,
+  }))
+);
 ---
-<Base title="Quran Kalima | Sharafatulla Khan" current="kalima" description="Quran Kalima, a Quran-learning app developed by Sharafatulla Khan.">
-  <section class="kalima">
-    <div class="container">
-      {logo && <Image src={logo} alt="Quran Kalima logo" width={320} height={320} class="logo" />}
-      <h1>Quran Kalima</h1>
-      <p>Temporary page. Poora page (screenshots, description, link) milestone M5 mein banega.</p>
-    </div>
-  </section>
+<Base title="Quran Kalima | Sharafatulla Khan" current="kalima" description="Quran Kalima is a Quran-learning app developed by Sharafatulla Khan: Mushaf reader, word-by-word meanings, flashcards and progress tracking.">
+  <div class="kp">
+    <section class="top">
+      <div class="container top-in">
+        {logo && <Image src={logo} alt="Quran Kalima logo" width={240} height={240} class="logo" loading="eager" />}
+        <div>
+          <h1>{k.name}</h1>
+          <p class="tag">{k.tagline}</p>
+          {k.intro.map((p: string) => <p class="intro">{p}</p>)}
+          <div class="cta">
+            <a class="btn gold" href={k.playStoreUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+            <a class="btn" href="/#home">Back to portfolio</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat">
+      <div class="container">
+        <h2>What it does</h2>
+        <ul>
+          {(k.features as any[]).map((f) => (
+            <li><h3>{f.title}</h3><p>{f.text}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="shots">
+      <div class="container head">
+        <h2>Inside the app</h2>
+        {screens.length > 0 && (
+          <div class="arrows">
+            <button type="button" id="kt-prev" aria-label="Previous screenshots">Prev</button>
+            <button type="button" id="kt-next" aria-label="Next screenshots">Next</button>
+          </div>
+        )}
+      </div>
+      {screens.length > 0 ? (
+        <div class="track" id="kt" tabindex="0" role="region" aria-label="App screenshots" data-lenis-prevent-wheel>
+          {screens.map((s: any) => (
+            <figure>
+              <button type="button" data-lightbox data-group="kalima" data-full={s.full} data-caption={s.caption} aria-label={`View screenshot: ${s.caption}`}>
+                <Image src={s.src} alt={s.alt} width={520} loading="lazy" />
+              </button>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="container"><p class="devnote">Screenshots nahi mile. Zip ki 8 files src/assets/images/kalima/ mein rakho.</p></div>
+      )}
+    </section>
+
+    <section class="end">
+      <div class="container">
+        <h2>Try it on your phone</h2>
+        <a class="btn gold" href={k.playStoreUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+      </div>
+    </section>
+  </div>
+  <Lightbox />
 </Base>
 
+<script>
+  const track = document.getElementById("kt");
+  const go = (dir: number) => track?.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: "smooth" });
+  document.getElementById("kt-prev")?.addEventListener("click", () => go(-1));
+  document.getElementById("kt-next")?.addEventListener("click", () => go(1));
+</script>
+
 <style>
-  .kalima { min-height: 100svh; display: grid; align-items: center; padding: 7rem 0 4rem; background: radial-gradient(70% 55% at 50% 10%, var(--accent-kalimaDeep), transparent 70%), #000; }
-  .container { text-align: center; }
-  .kalima :global(.logo) { width: min(320px, 70vw); height: auto; border-radius: 28px; box-shadow: 0 0 60px -10px var(--accent-kalima); margin: 0 auto 2rem; }
-  h1 { font-size: clamp(2.2rem, 8vw, 4rem); letter-spacing: -0.02em; color: var(--accent-kalimaGold); }
-  p { color: var(--muted); }
+  .kp { --c: var(--accent-kalimaGold); background: radial-gradient(90% 40% at 50% 0%, var(--accent-kalimaDeep), transparent 75%), #000; min-height: 100vh; }
+  .top { padding: 8rem 0 4rem; }
+  .top-in { display: grid; gap: 2.5rem; align-items: center; }
+  .top :global(.logo) { width: min(220px, 55vw); height: auto; border-radius: 28px; box-shadow: 0 0 70px -12px var(--accent-kalima); }
+  h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--accent-kalimaGold); }
+  .tag { margin: 1rem 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, 4vw, 1.6rem); }
+  .intro { margin: 1.2rem 0 0; color: #c3cddc; max-width: 56ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .top :global(.btn.gold), .end :global(.btn.gold) { background: var(--accent-kalimaGold); border-color: var(--accent-kalimaGold); color: #1a1405; font-weight: 600; }
+  .top :global(.btn.gold:hover), .end :global(.btn.gold:hover) { box-shadow: 0 0 34px -4px var(--accent-kalimaGold); }
+  .top :global(.btn:hover) { border-color: var(--accent-kalimaGold); }
+
+  .feat { padding: 4rem 0; border-top: 1px solid rgba(248, 208, 128, 0.18); }
+  h2 { font-size: clamp(1.7rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+  .feat ul { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 0; }
+  .feat li { padding: 1.4rem 0; border-top: 1px solid rgba(230, 237, 247, 0.1); }
+  .feat h3 { font-size: 1.15rem; font-weight: 600; color: var(--accent-kalimaGold); }
+  .feat p { margin: 0.5rem 0 0; color: #c3cddc; max-width: 54ch; }
+
+  .shots { padding: 4rem 0; border-top: 1px solid rgba(248, 208, 128, 0.18); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .arrows { display: none; gap: 0.5rem; }
+  .arrows button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(248, 208, 128, 0.4); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+  .arrows button:hover { border-color: var(--accent-kalimaGold); }
+  .track { display: flex; gap: 1.1rem; margin-top: 2rem; padding: 0 max(1.25rem, calc((100vw - 1180px) / 2)) 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .track figure { flex: 0 0 min(72vw, 290px); margin: 0; scroll-snap-align: center; }
+  .track button { display: block; width: 100%; padding: 0; border: 1px solid rgba(248, 208, 128, 0.25); border-radius: 18px; overflow: hidden; background: none; cursor: zoom-in; transition: border-color 0.3s, transform 0.3s; }
+  .track button:hover { border-color: var(--accent-kalimaGold); transform: translateY(-3px); }
+  .track :global(img) { width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 0.7rem; color: var(--muted); font-size: 0.9rem; }
+
+  .end { padding: 5rem 0 7rem; border-top: 1px solid rgba(248, 208, 128, 0.18); text-align: center; }
+  .end h2 { margin-bottom: 1.8rem; }
+
+  @media (min-width: 900px) {
+    .top-in { grid-template-columns: auto 1fr; gap: 4rem; }
+    .feat ul { grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+    .arrows { display: flex; }
+  }
 </style>
