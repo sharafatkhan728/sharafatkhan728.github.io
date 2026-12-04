@@ -1,5 +1,8 @@
 // NAVIGATION: menu ke items yahin se badlenge.
-export const nav = {
+// Khaali sections (Work, Research, Gallery, Updates) live menu se apne aap chhup jate hain.
+import { show } from "../lib/sections.js";
+
+const raw = {
   main: [
     { id: "home", label: "Home", href: "/#home" },
     { id: "about", label: "About", href: "/#about" },
@@ -32,3 +35,5 @@ export const nav = {
     { id: "contact", label: "Contact", href: "/#contact" },
   ],
 };
+const ok = (i) => show[i.id] !== false;
+export const nav = { main: raw.main.filter(ok), more: raw.more.filter(ok), all: raw.all.filter(ok) };

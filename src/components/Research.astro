@@ -1,0 +1,44 @@
+---
+import research from "../content/research.json";
+import { show } from "../lib/sections.js";
+
+const empty = (research as any[]).length === 0;
+const list: any[] = empty
+  ? [{ title: "Research ka title yahan aayega", period: "2022 - 2023", summary: "Kya kiya, kaise kiya aur kya mila, ye yahan likha jayega.", tags: ["Materials", "Fatigue"], template: true }]
+  : (research as any[]);
+---
+{show.research && (
+  <section id="research" class="sec research" data-section style="--c: var(--accent-research)">
+    <div class="container">
+      <h2 class="sec-title">Research &amp; Innovation</h2>
+      {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/research.json mein asli entry na ho (jaise M.Tech thesis). Guide: src/content/README.md</p>}
+      <ol class="rows">
+        {list.map((r) => (
+          <li class={r.template ? "is-template" : ""}>
+            <p class="period">{r.period}</p>
+            <div>
+              <h3>{r.title}</h3>
+              <p class="sum">{r.summary}</p>
+              {r.tags && <ul class="tags">{r.tags.map((t: string) => <li>{t}</li>)}</ul>}
+              {r.link && <a class="go" href={r.link} target="_blank" rel="noopener noreferrer">Read more</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<style>
+  .rows { list-style: none; margin: 3rem 0 0; padding: 0; }
+  .rows > li { display: grid; gap: 0.6rem; padding: 1.8rem 0; border-top: 1px solid rgba(230, 237, 247, 0.1); }
+  .rows > li:last-child { border-bottom: 1px solid rgba(230, 237, 247, 0.1); }
+  .period { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; color: var(--c); }
+  h3 { font-size: clamp(1.2rem, 4.2vw, 1.6rem); font-weight: 600; line-height: 1.25; }
+  .sum { margin: 0.7rem 0 0; color: #c3cddc; max-width: 64ch; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 0; padding: 0; }
+  .tags li { padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(230, 237, 247, 0.16); color: var(--muted); font-size: 0.82rem; }
+  .go { display: inline-block; margin-top: 1rem; color: var(--c); }
+  .is-template { opacity: 0.75; }
+  @media (min-width: 900px) { .rows > li { grid-template-columns: 200px 1fr; gap: 2rem; } }
+</style>

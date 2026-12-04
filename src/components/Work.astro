@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import projects from "../content/projects.json";
+import { show } from "../lib/sections.js";
+
+const imgs = import.meta.glob("../assets/images/projects/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const cover = (slug: string) => {
+  const hit = Object.entries(imgs).find(([p]) => ((p.split("/").pop() ?? "").split(".")[0]) === slug);
+  return hit ? (hit[1] as any) : null;
+};
+const empty = (projects as any[]).length === 0;
+const list: any[] = empty
+  ? [{ slug: "template", title: "Project ka title yahan aayega", summary: "Do line ka saar yahan dikhega.", role: "Meri bhumika", year: "2025", tags: ["CAD", "FEA"], detail: false, template: true }]
+  : (projects as any[]);
+---
+{show.work && (
+  <section id="work" class="sec work" data-section style="--c: var(--accent-work)">
+    <div class="container">
+      <h2 class="sec-title">Selected engineering work</h2>
+      {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/projects.json mein asli project na ho. Guide: src/content/README.md</p>}
+      <div class="grid">
+        {list.map((p) => {
+          const img = cover(p.slug);
+          const Tag: any = p.detail ? "a" : "div";
+          return (
+            <Tag class={`card${p.template ? " is-template" : ""}`} href={p.detail ? `/projects/${p.slug}/` : undefined}>
+              <div class="media">
+                {img ? <Image src={img} alt={p.title} width={900} /> : <div class="ph" aria-hidden="true"></div>}
+                {p.template && <span class="badge">Template</span>}
+              </div>
+              <div class="body">
+                <p class="meta">{[p.year, p.role].filter(Boolean).join(" - ")}</p>
+                <h3>{p.title}</h3>
+                <p class="sum">{p.summary}</p>
+                {p.tags && <ul class="tags">{p.tags.map((t: string) => <li>{t}</li>)}</ul>}
+                {p.detail && <span class="go">View project</span>}
+              </div>
+            </Tag>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .grid { display: grid; gap: 1.25rem; margin-top: 3rem; }
+  .card { display: block; text-decoration: none; color: inherit; border-radius: var(--radius); overflow: hidden; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid rgba(230, 237, 247, 0.08); transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s; }
+  a.card:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 0 36px -14px var(--c); transform: translateY(-3px); }
+  .media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+  a.card:hover .media :global(img) { transform: scale(1.04); }
+  .ph { width: 100%; height: 100%; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 28%, var(--bg)), var(--bg)), repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, 0.04) 23px 24px); }
+  .badge { position: absolute; top: 0.8rem; left: 0.8rem; padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(5, 7, 13, 0.8); border: 1px dashed var(--c); font-size: 0.8rem; }
+  .body { padding: 1.3rem 1.4rem 1.5rem; }
+  .meta { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.88rem; }
+  h3 { font-size: clamp(1.15rem, 4vw, 1.45rem); font-weight: 600; line-height: 1.25; }
+  .sum { margin: 0.7rem 0 0; color: #c3cddc; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 0; padding: 0; }
+  .tags li { padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(230, 237, 247, 0.16); color: var(--muted); font-size: 0.82rem; }
+  .go { display: inline-block; margin-top: 1.1rem; color: var(--c); font-weight: 500; }
+  .is-template { opacity: 0.8; border-style: dashed; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+</style>

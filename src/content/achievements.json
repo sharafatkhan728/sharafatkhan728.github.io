@@ -1,11 +1,11 @@
 {
   "achievements": [
-    { "id": "gate", "title": "GATE All-India Rank 224", "detail": "Mechanical/Materials Engineering", "date": "2020-03" },
+    { "id": "gate", "figure": { "prefix": "AIR ", "value": 224 }, "title": "GATE All-India Rank 224", "detail": "Mechanical/Materials Engineering", "date": "2020-03" },
     { "id": "award", "title": "Award for resolving an industrial feed tank system issue", "detail": "B.Tech", "date": "2019" }
   ],
   "certifications": [
-    { "title": "Project Management Foundations" },
-    { "title": "Communication Foundations" },
-    { "title": "Learn SolidWorks from Basic to Advanced & Turn 2D Sketches into 3D Models" }
+    { "id": "pm-foundations", "title": "Project Management Foundations" },
+    { "id": "communication-foundations", "title": "Communication Foundations" },
+    { "id": "solidworks-course", "title": "Learn SolidWorks from Basic to Advanced & Turn 2D Sketches into 3D Models" }
   ]
 }

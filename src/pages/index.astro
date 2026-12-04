@@ -4,34 +4,36 @@ import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import Journey from "../components/Journey.astro";
 import Education from "../components/Education.astro";
+import Work from "../components/Work.astro";
 import Skills from "../components/Skills.astro";
+import Research from "../components/Research.astro";
+import Achievements from "../components/Achievements.astro";
+import Gallery from "../components/Gallery.astro";
+import Lightbox from "../components/Lightbox.astro";
+import { show } from "../lib/sections.js";
 
-// TEMPORARY placeholders: ye sections aane wale milestones mein asli content ke saath banenge
+// TEMPORARY placeholders: Updates (M5) aur Contact (M6) abhi banne baaki hain
 const later = [
-  { id: "work", label: "Work" },
-  { id: "research", label: "Research & Innovation" },
-  { id: "achievements", label: "Achievements & Certifications" },
-  { id: "gallery", label: "Gallery" },
-  { id: "updates", label: "Latest Updates" },
-  { id: "contact", label: "Contact" },
-];
+  { id: "updates", label: "Latest Updates", on: show.updates },
+  { id: "contact", label: "Contact", on: true },
+].filter((s) => s.on);
 ---
 <Base current="home">
   <Hero />
   <About />
   <Journey />
   <Education />
-  {later.filter((s) => s.id === "work").map((s) => (
-    <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
-      <div class="container"><h2>{s.label}</h2><p>Temporary placeholder. Asli content aane wale milestone mein judega.</p></div>
-    </section>
-  ))}
+  <Work />
   <Skills />
-  {later.filter((s) => s.id !== "work").map((s) => (
+  <Research />
+  <Achievements />
+  <Gallery />
+  {later.map((s) => (
     <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
       <div class="container"><h2>{s.label}</h2><p>Temporary placeholder. Asli content aane wale milestone mein judega.</p></div>
     </section>
   ))}
+  <Lightbox />
 </Base>
 
 <style>

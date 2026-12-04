@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import projects from "../../content/projects.json";
+
+export function getStaticPaths() {
+  return (projects as any[]).filter((p) => p.detail).map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project } = Astro.props as any;
+const imgs = import.meta.glob("../../assets/images/projects/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const hit = Object.entries(imgs).find(([p]) => ((p.split("/").pop() ?? "").split(".")[0]) === project.slug);
+const cover: any = hit ? hit[1] : null;
+---
+<Base title={`${project.title} | Sharafatulla Khan`} description={project.summary} current="work">
+  <article class="page" style="--c: var(--accent-work)">
+    <div class="container narrow">
+      <a class="back" href="/#work">Back to all work</a>
+      <p class="meta">{[project.year, project.role].filter(Boolean).join(" - ")}</p>
+      <h1>{project.title}</h1>
+      <p class="lead">{project.summary}</p>
+      {cover && <Image src={cover} alt={project.title} width={1200} class="cover" />}
+      {project.details && project.details.map((d: string) => <p class="para">{d}</p>)}
+      {project.highlights && (
+        <ul class="hl">{project.highlights.map((h: string) => <li>{h}</li>)}</ul>
+      )}
+      {project.tags && <ul class="tags">{project.tags.map((t: string) => <li>{t}</li>)}</ul>}
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page { padding: 8rem 0 6rem; }
+  .narrow { max-width: 760px; }
+  .back { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--text); }
+  .meta { color: var(--c); margin: 0 0 0.8rem; }
+  h1 { font-size: clamp(2rem, 7vw, 3.6rem); letter-spacing: -0.025em; line-height: 1.08; }
+  .lead { color: #c3cddc; font-size: 1.15rem; margin: 1.4rem 0 0; }
+  .page :global(.cover) { width: 100%; height: auto; border-radius: var(--radius); margin: 2.5rem 0 0; }
+  .para { color: #c3cddc; margin: 1.6rem 0 0; }
+  .hl { margin: 2rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 2rem 0 0; padding: 0; }
+  .tags li { padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(230, 237, 247, 0.16); color: var(--muted); font-size: 0.85rem; }
+</style>
