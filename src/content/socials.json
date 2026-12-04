@@ -1,0 +1,14 @@
+[
+  { "name": "LinkedIn", "url": "https://www.linkedin.com/in/sharafatkhan728", "priority": "primary" },
+  { "name": "GitHub", "url": "https://github.com/sharafatkhan728", "priority": "primary" },
+  { "name": "Email", "url": "mailto:sharafatkhan728@gmail.com", "priority": "primary" },
+  { "name": "Instagram", "url": "", "priority": "more" },
+  { "name": "X", "url": "", "priority": "more" },
+  { "name": "YouTube", "url": "", "priority": "more" },
+  { "name": "WhatsApp", "url": "", "priority": "more" },
+  { "name": "Telegram", "url": "", "priority": "more" },
+  { "name": "Facebook", "url": "", "priority": "more" },
+  { "name": "Pinterest", "url": "", "priority": "more" },
+  { "name": "Snapchat", "url": "", "priority": "more" },
+  { "name": "Reddit", "url": "", "priority": "more" }
+]

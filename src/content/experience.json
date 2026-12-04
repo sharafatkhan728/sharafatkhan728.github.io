@@ -1,0 +1,37 @@
+[
+  {
+    "role": "Process Engineer - Research & Development (R&D)",
+    "headline": "Mechanical Design Engineer (R&D)",
+    "org": "Sahajanand Medical Technology Ltd.",
+    "place": "Surat, Gujarat",
+    "start": "2023-07",
+    "end": "present",
+    "points": [
+      "Lead mechanical component design and assemblies for New Product Development using Creo Parametric, SolidWorks and Siemens NX.",
+      "Apply DFM/DFA, GD&T and tolerance stack-up analysis; run capability and GR&R studies.",
+      "Lead prototype development, custom test fixtures and design validation (V&V, PQ/OQ/DOE).",
+      "Run structural FEA in ANSYS for stress, fatigue life, foreshortening and radial recoil."
+    ]
+  },
+  {
+    "role": "Teaching Assistant",
+    "org": "Indian Institute of Technology (IIT) Kanpur",
+    "place": "Kanpur, Uttar Pradesh",
+    "start": "2021-06",
+    "end": "2022-01",
+    "points": [
+      "Assisted graduate-level courses in mechanical design, CAD modeling, materials characterization and FEA.",
+      "Mentored students on GD&T, drawing interpretation and modeling best practices."
+    ]
+  },
+  {
+    "role": "Associate Junior Developer",
+    "org": "CloudxFox Pvt. Ltd.",
+    "place": "Pune, Maharashtra",
+    "start": "2019-08",
+    "end": "2020-07",
+    "points": [
+      "Contributed to cross-functional product design sprints, application logic and technical troubleshooting."
+    ]
+  }
+]

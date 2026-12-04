@@ -1,0 +1,14 @@
+[
+  {
+    "group": "CAD & Mechanical Design",
+    "items": ["Creo Parametric", "SolidWorks", "Siemens NX", "CATIA", "AutoCAD", "Sheet Metal", "Plastic Part Design", "Machined Components", "Enclosure Design", "BOM"]
+  },
+  {
+    "group": "Engineering & NPD",
+    "items": ["New Product Development", "DFM/DFA", "GD&T", "Tolerance Stack-Up", "Prototype Development", "Design Validation (V&V)", "DFMEA/PFMEA", "DOE", "Lean Manufacturing"]
+  },
+  {
+    "group": "Simulation, PLM & Tools",
+    "items": ["ANSYS (FEA)", "Structural & Flow Simulation", "Teamcenter (PLM)", "Engineering Change Management", "SAP", "Minitab", "MATLAB", "ISO 13485", "ASTM Standards"]
+  }
+]

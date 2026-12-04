@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../config/site.js";
+import { theme } from "../config/theme.js";
+import experience from "../content/experience.json";
+import education from "../content/education.json";
+import achievements from "../content/achievements.json";
+import skills from "../content/skills.json";
+
+const sections = Object.keys(theme.colors.accent);
+---
+<Base>
+  <main class="wrap">
+    <p class="eyebrow">M1 skeleton: theme + content system check</p>
+    <h1>{site.name}</h1>
+    <p class="title">{site.title}</p>
+    <p class="tag">{site.tagline}</p>
+
+    <ul class="chips">
+      {sections.map((s) => (
+        <li style={`--c: var(--accent-${s})`}><span></span>{s}</li>
+      ))}
+    </ul>
+
+    <p class="count">
+      experience: {experience.length} | education: {education.length} |
+      achievements: {achievements.achievements.length} | skill groups: {skills.length}
+    </p>
+  </main>
+</Base>
+
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.25rem; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 1.5rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); }
+  .title { font-size: 1.25rem; color: var(--accent-home); margin: 0.75rem 0 0; }
+  .tag { color: var(--muted); max-width: 52ch; }
+  .chips { list-style: none; padding: 0; margin: 2rem 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chips li { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.8rem; background: var(--surface); border-radius: 999px; font-family: var(--font-mono); font-size: 0.8rem; }
+  .chips span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  .count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+</style>

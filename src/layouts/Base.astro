@@ -1,0 +1,35 @@
+---
+import "@fontsource-variable/sora";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { theme } from "../config/theme.js";
+import { site } from "../config/site.js";
+
+const { title = `${site.name} | ${site.title}`, description = site.description } = Astro.props;
+
+const vars = [
+  `--bg:${theme.colors.bg}`,
+  `--surface:${theme.colors.surface}`,
+  `--text:${theme.colors.text}`,
+  `--muted:${theme.colors.muted}`,
+  `--radius:${theme.radius}`,
+  `--font-heading:${theme.fonts.heading}`,
+  `--font-body:${theme.fonts.body}`,
+  `--font-mono:${theme.fonts.mono}`,
+  ...Object.entries(theme.colors.accent).map(([k, v]) => `--accent-${k}:${v}`),
+].join(";");
+---
+<!doctype html>
+<html lang="en" style={vars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={theme.colors.bg} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
