@@ -1,5 +1,6 @@
 [
   {
+    "id": "smt",
     "role": "Process Engineer - Research & Development (R&D)",
     "headline": "Mechanical Design Engineer (R&D)",
     "org": "Sahajanand Medical Technology Ltd.",
@@ -14,6 +15,7 @@
     ]
   },
   {
+    "id": "ta",
     "role": "Teaching Assistant",
     "org": "Indian Institute of Technology (IIT) Kanpur",
     "place": "Kanpur, Uttar Pradesh",
@@ -25,6 +27,7 @@
     ]
   },
   {
+    "id": "cloudxfox",
     "role": "Associate Junior Developer",
     "org": "CloudxFox Pvt. Ltd.",
     "place": "Pune, Maharashtra",

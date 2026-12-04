@@ -26,3 +26,6 @@ html.menu-open { overflow: hidden; }
 .js .line-in { transform: translateY(110%); }
 .revealed [data-reveal] { opacity: 1 !important; transform: none !important; }
 .revealed .line-in { transform: none !important; }
+/* ---- M3 additions ---- */
+.sec { position: relative; padding: clamp(4.5rem, 11vw, 9rem) 0; border-top: 1px solid rgba(230, 237, 247, 0.08); }
+.sec-title { max-width: 26ch; padding-left: 1rem; border-left: 3px solid var(--c, var(--accent-home)); font-weight: 600; font-size: clamp(1.9rem, 5.6vw, 3.6rem); letter-spacing: -0.025em; line-height: 1.08; }

@@ -1,5 +1,6 @@
 [
   {
+    "id": "mtech",
     "degree": "M.Tech - Materials Science & Engineering",
     "org": "Indian Institute of Technology (IIT) Kanpur",
     "start": "2020-12",
@@ -7,12 +8,14 @@
     "note": "Mechanical behavior of materials, advanced CAD/simulation, structural performance optimization."
   },
   {
+    "id": "be",
     "degree": "B.E. - Mechanical Engineering",
     "org": "JSPM Imperial College of Engineering & Research, Pune",
     "start": "2016-08",
     "end": "2019-06"
   },
   {
+    "id": "diploma",
     "degree": "Diploma - Mechanical Engineering",
     "org": "Government Polytechnic Yavatmal, Maharashtra",
     "start": "2013-06",

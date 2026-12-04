@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import { buildJourney, fmt, yearOf } from "../lib/journey.js";
+
+const items = buildJourney();
+const imgs = import.meta.glob("../assets/images/journey/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const imageFor = (id: string) => {
+  const hit = Object.entries(imgs).find(([p]) => ((p.split("/").pop() ?? "").split(".")[0]) === id);
+  return hit ? (hit[1] as any) : null;
+};
+const kindLabel: Record<string, string> = { work: "Work", education: "Education", milestone: "Milestone" };
+const accent: Record<string, string> = { work: "home", education: "education", milestone: "achievements" };
+---
+<section id="journey" class="sec journey" data-section style="--c: var(--accent-journey)">
+  <div class="container">
+    <h2 class="sec-title">From a polytechnic diploma to medical device R&amp;D</h2>
+    <ul class="legend" aria-label="Timeline legend">
+      {Object.keys(kindLabel).map((k) => (<li style={`--k: var(--accent-${accent[k]})`}><i></i>{kindLabel[k]}</li>))}
+    </ul>
+
+    <div class="tl" data-timeline>
+      <div class="spine" aria-hidden="true"><i data-spine-fill></i></div>
+      <ol>
+        {items.map((it: any) => {
+          const img = imageFor(it.id);
+          const range = it.end === null ? fmt(it.start) : `${fmt(it.start)} - ${fmt(it.end)}`;
+          return (
+            <li class="item" data-current={it.end === "present" ? "" : undefined} style={`--k: var(--accent-${accent[it.kind]})`}>
+              <div class="when"><span class="yr">{yearOf(it.start)}</span><span class="rng">{range}</span></div>
+              <span class="node" aria-hidden="true"></span>
+              <article class="card">
+                {img && <Image src={img} alt={it.title} width={720} class="shot" />}
+                <h3>{it.title}</h3>
+                {it.subtitle && <p class="sub">{it.subtitle}</p>}
+                <p class="org">{it.org}{it.place ? `, ${it.place}` : ""}</p>
+                {it.note && <p class="note">{it.note}</p>}
+                {it.points && <ul class="points">{it.points.map((p: string) => <li>{p}</li>)}</ul>}
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap, ScrollTrigger } from "../scripts/gsap.js";
+  const tl = document.querySelector("[data-timeline]") as HTMLElement | null;
+  if (tl) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fill = tl.querySelector("[data-spine-fill]") as HTMLElement;
+    const items = tl.querySelectorAll<HTMLElement>(".item");
+    if (reduce) {
+      fill.style.transform = "scaleY(1)";
+      items.forEach((i) => i.classList.add("on"));
+    } else {
+      gsap.fromTo(fill, { scaleY: 0 }, {
+        scaleY: 1, ease: "none",
+        scrollTrigger: { trigger: tl.querySelector("ol"), start: "top 65%", end: "bottom 65%", scrub: 0.4 },
+      });
+      items.forEach((it) => {
+        ScrollTrigger.create({
+          trigger: it, start: "top 65%",
+          onEnter: () => it.classList.add("on"),
+          onLeaveBack: () => it.classList.remove("on"),
+        });
+      });
+    }
+  }
+</script>
+
+<style>
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.75rem 0 0; padding: 0; color: var(--muted); font-size: 0.9rem; }
+  .legend li { display: flex; align-items: center; gap: 0.5rem; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); box-shadow: 0 0 10px var(--k); }
+
+  .tl { position: relative; margin-top: 3.5rem; --lead: 0px; }
+  .spine { position: absolute; top: 0.5rem; bottom: 0.5rem; left: calc(var(--lead) + 11px); width: 2px; background: rgba(230, 237, 247, 0.1); }
+  .spine i { display: block; width: 100%; height: 100%; transform-origin: 50% 0; background: linear-gradient(180deg, var(--accent-home), var(--accent-journey) 55%, var(--accent-achievements)); }
+  :global(.js) .spine i { transform: scaleY(0); }
+  ol { list-style: none; margin: 0; padding: 0; }
+
+  .item { display: grid; grid-template-columns: 24px 1fr; column-gap: 1rem; padding-bottom: 2.75rem; }
+  .when { grid-column: 2; grid-row: 1; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.7rem; }
+  .yr { font-family: var(--font-heading); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1; }
+  .rng { color: var(--muted); font-size: 0.85rem; }
+  .node { grid-column: 1; grid-row: 1; align-self: start; justify-self: center; margin-top: 0.5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--k); position: relative; transition: background 0.4s, box-shadow 0.4s; }
+  .item:global(.on) .node { background: var(--k); box-shadow: 0 0 16px var(--k); }
+  .item[data-current] .node::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px solid var(--k); animation: pulse 2.2s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+
+  .card { grid-column: 2; grid-row: 2; padding: 1.3rem 1.4rem 1.4rem; border-radius: var(--radius); border-top: 2px solid var(--k); background: color-mix(in srgb, var(--surface) 82%, transparent); border-right: 1px solid rgba(230, 237, 247, 0.07); border-bottom: 1px solid rgba(230, 237, 247, 0.07); border-left: 1px solid rgba(230, 237, 247, 0.07); transition: opacity 0.5s; }
+  :global(.js) .item:not(:global(.on)) .card { opacity: 0.3; }
+  .card :global(.shot) { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
+  h3 { font-size: clamp(1.15rem, 4.2vw, 1.4rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .sub { margin: 0.3rem 0 0; color: var(--k); font-size: 0.92rem; }
+  .org { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .note { margin: 0.8rem 0 0; color: #c3cddc; font-size: 0.95rem; }
+  .points { margin: 0.9rem 0 0; padding-left: 1.1rem; color: #c3cddc; font-size: 0.95rem; display: grid; gap: 0.45rem; }
+
+  @media (min-width: 900px) {
+    .tl { --lead: calc(170px + 1.25rem); }
+    .item { grid-template-columns: 170px 24px 1fr; column-gap: 1.25rem; }
+    .when { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-end; gap: 0.3rem; margin: 0.15rem 0 0; text-align: right; }
+    .yr { font-size: 2.1rem; }
+    .node { grid-column: 2; margin-top: 0.7rem; }
+    .card { grid-column: 3; grid-row: 1; }
+  }
+</style>

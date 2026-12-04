@@ -1,7 +1,7 @@
 {
   "achievements": [
-    { "title": "GATE All-India Rank 224", "detail": "Mechanical/Materials Engineering", "date": "2020-03" },
-    { "title": "Award for resolving an industrial feed tank system issue", "detail": "B.Tech", "date": "2019" }
+    { "id": "gate", "title": "GATE All-India Rank 224", "detail": "Mechanical/Materials Engineering", "date": "2020-03" },
+    { "id": "award", "title": "Award for resolving an industrial feed tank system issue", "detail": "B.Tech", "date": "2019" }
   ],
   "certifications": [
     { "title": "Project Management Foundations" },

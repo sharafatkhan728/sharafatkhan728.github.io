@@ -39,10 +39,12 @@ const vars = [
     <main id="main"><slot /></main>
     <script>
       import Lenis from "lenis";
+      import { ScrollTrigger } from "../scripts/gsap.js";
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduce) {
         const lenis = new Lenis({ lerp: 0.1 });
         (window as any).__lenis = lenis;
+        lenis.on("scroll", ScrollTrigger.update);
         const raf = (t: number) => { lenis.raf(t); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }

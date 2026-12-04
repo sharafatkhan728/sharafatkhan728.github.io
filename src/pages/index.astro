@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Journey from "../components/Journey.astro";
+import Education from "../components/Education.astro";
+import Skills from "../components/Skills.astro";
 
-// TEMPORARY placeholders: har section M3-M6 mein asli content ke saath banega
-const stubs = [
-  { id: "about", label: "About" },
-  { id: "journey", label: "Career Journey" },
-  { id: "education", label: "Education" },
+// TEMPORARY placeholders: ye sections aane wale milestones mein asli content ke saath banenge
+const later = [
   { id: "work", label: "Work" },
-  { id: "skills", label: "Skills" },
   { id: "research", label: "Research & Innovation" },
   { id: "achievements", label: "Achievements & Certifications" },
   { id: "gallery", label: "Gallery" },
@@ -18,18 +18,24 @@ const stubs = [
 ---
 <Base current="home">
   <Hero />
-  {stubs.map((s) => (
+  <About />
+  <Journey />
+  <Education />
+  {later.filter((s) => s.id === "work").map((s) => (
     <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
-      <div class="container">
-        <h2>{s.label}</h2>
-        <p>Temporary placeholder. Is section ka asli content aane wale milestone mein judega.</p>
-      </div>
+      <div class="container"><h2>{s.label}</h2><p>Temporary placeholder. Asli content aane wale milestone mein judega.</p></div>
+    </section>
+  ))}
+  <Skills />
+  {later.filter((s) => s.id !== "work").map((s) => (
+    <section id={s.id} class="stub" data-section style={`--c: var(--accent-${s.id})`}>
+      <div class="container"><h2>{s.label}</h2><p>Temporary placeholder. Asli content aane wale milestone mein judega.</p></div>
     </section>
   ))}
 </Base>
 
 <style>
-  .stub { min-height: 60svh; display: flex; align-items: center; border-top: 1px solid rgba(230, 237, 247, 0.08); }
-  .stub h2 { font-size: clamp(1.8rem, 6vw, 3.2rem); letter-spacing: -0.02em; padding-left: 1rem; border-left: 3px solid var(--c); }
+  .stub { min-height: 50svh; display: flex; align-items: center; border-top: 1px solid rgba(230, 237, 247, 0.08); }
+  .stub h2 { font-size: clamp(1.6rem, 5vw, 2.8rem); letter-spacing: -0.02em; padding-left: 1rem; border-left: 3px solid var(--c); }
   .stub p { color: var(--muted); max-width: 48ch; }
 </style>

@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import { site } from "../config/site.js";
+import about from "../content/about.json";
+import education from "../content/education.json";
+import experience from "../content/experience.json";
+
+const found = import.meta.glob("../assets/images/about.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const photo: any = Object.values(found)[0];
+const facts = [
+  { k: "Based in", v: site.location },
+  { k: "Working at", v: experience[0].org },
+  { k: "Education", v: `${education[0].degree}, ${education[0].org}` },
+  { k: "Field", v: site.field },
+];
+---
+<section id="about" class="sec about" data-section style="--c: var(--accent-about)">
+  <div class="container grid">
+    <div class="text">
+      <h2 class="sec-title">{about.headline}</h2>
+      {about.paragraphs.map((p: string) => <p class="para">{p}</p>)}
+      <div class="actions"><a class="btn" href={site.resumePath} download>Download resume</a></div>
+    </div>
+    <aside class="facts">
+      {photo && <Image src={photo} alt="Sharafatulla Khan" width={640} class="photo" />}
+      <dl>
+        {facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: 3rem; }
+  .para { color: #c3cddc; max-width: 62ch; font-size: clamp(1rem, 3.5vw, 1.1rem); margin: 1.4rem 0 0; }
+  .sec-title + .para { margin-top: 2rem; }
+  .actions { margin-top: 2rem; }
+  .facts :global(.photo) { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 1.5rem; }
+  dl { margin: 0; display: grid; gap: 0; }
+  dl > div { padding: 0.95rem 0; border-top: 1px solid rgba(230, 237, 247, 0.1); }
+  dt { color: var(--muted); font-size: 0.85rem; }
+  dd { margin: 0.2rem 0 0; font-weight: 500; }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: 1.35fr 0.8fr; gap: 5rem; align-items: start; }
+  }
+</style>
