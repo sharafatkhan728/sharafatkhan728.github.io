@@ -11,7 +11,7 @@ const [first, ...rest] = site.name.split(" ");
 <section id="home" class="hero" data-section style={`--focus: ${site.heroFocus ?? "50% 30%"}`}>
   <div class="hero-media">
     {hero ? (
-      <Image src={hero} alt="Portrait of Sharafatulla Khan" widths={[480, 768, 1100, 1600, 2200]} sizes="100vw" format="webp" quality={78} loading="eager" fetchpriority="high" />
+      <Image src={hero} alt="Portrait of Sharafatulla Khan" widths={[480, 768, 1100, 1600]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" />
     ) : (
       <div class="hero-fallback"></div>
     )}

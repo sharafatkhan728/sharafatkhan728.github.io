@@ -31,7 +31,7 @@
     finish();
   } else {
     const t0 = performance.now();
-    const MIN = 1200;
+    const MIN = 900;
     const done = () => {
       const wait = Math.max(0, MIN - (performance.now() - t0));
       setTimeout(() => {
@@ -41,9 +41,11 @@
         finish();
       }, wait);
     };
-    if (document.readyState === "complete") done();
-    else window.addEventListener("load", done, { once: true });
-    setTimeout(done, 4000);
+    const hero = document.querySelector(".hero-media img") as HTMLImageElement | null;
+    const heroReady = hero && !hero.complete
+      ? new Promise<void>((r) => { hero.addEventListener("load", () => r(), { once: true }); hero.addEventListener("error", () => r(), { once: true }); })
+      : Promise.resolve();
+    Promise.race([heroReady, new Promise<void>((r) => setTimeout(r, 2500))]).then(done);
   }
 </script>
 <style>
