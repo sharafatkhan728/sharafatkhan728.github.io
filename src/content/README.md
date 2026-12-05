@@ -60,3 +60,11 @@ Sabse nayi 6 posts dikhti hain.
 ## kalima.json  (Quran Kalima page)
 Naam, tagline, intro, 8 features, aur screenshots ki list yahin se aati hai.
 Screenshots: src/assets/images/kalima/<file>.jpeg, logo: src/assets/images/kalima-logo.png
+
+## socials.json  (Contact + footer + Google ke liye links)
+Jis entry ka "url" bhara hai wahi site par dikhti hai. Khaali "" = chhupi rahegi.
+WhatsApp: https://wa.me/91XXXXXXXXXX   Telegram: https://t.me/username
+
+## src/config/services.js  (form, analytics)
+formKey          = Web3Forms access key. Khaali = form nahi dikhega.
+analytics.provider = "goatcounter" (code bharo) ya "cloudflare" (token bharo) ya "none".

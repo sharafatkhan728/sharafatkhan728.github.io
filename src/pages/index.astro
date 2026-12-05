@@ -11,6 +11,7 @@ import Achievements from "../components/Achievements.astro";
 import Gallery from "../components/Gallery.astro";
 import Updates from "../components/Updates.astro";
 import KalimaTeaser from "../components/KalimaTeaser.astro";
+import Contact from "../components/Contact.astro";
 import Lightbox from "../components/Lightbox.astro";
 ---
 <Base current="home">
@@ -25,15 +26,6 @@ import Lightbox from "../components/Lightbox.astro";
   <Gallery />
   <Updates />
   <KalimaTeaser />
-  <!-- TEMPORARY placeholder: Contact M6 mein banega -->
-  <section id="contact" class="stub" data-section style="--c: var(--accent-contact)">
-    <div class="container"><h2>Contact</h2><p>Temporary placeholder. Contact form, email aur social links M6 mein judenge.</p></div>
-  </section>
+  <Contact />
   <Lightbox />
 </Base>
-
-<style>
-  .stub { min-height: 50svh; display: flex; align-items: center; border-top: 1px solid rgba(230, 237, 247, 0.08); }
-  .stub h2 { font-size: clamp(1.6rem, 5vw, 2.8rem); letter-spacing: -0.02em; padding-left: 1rem; border-left: 3px solid var(--c); }
-  .stub p { color: var(--muted); max-width: 48ch; }
-</style>

@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found | Sharafatulla Khan" current="none">
+  <section class="nf">
+    <div class="container">
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist or has moved.</p>
+      <a class="btn primary" href="/">Back to home</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 80svh; display: grid; align-items: center; padding: 8rem 0 4rem; }
+  h1 { font-size: clamp(2.4rem, 9vw, 5rem); letter-spacing: -0.03em; }
+  p { color: var(--muted); margin: 1rem 0 2rem; }
+</style>

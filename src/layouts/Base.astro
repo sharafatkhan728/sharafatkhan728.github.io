@@ -1,14 +1,37 @@
 ---
+import fs from "node:fs";
 import "@fontsource-variable/sora";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Loader from "../components/Loader.astro";
 import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 import { theme } from "../config/theme.js";
 import { site } from "../config/site.js";
+import { services } from "../config/services.js";
+import socials from "../content/socials.json";
+import experience from "../content/experience.json";
+import education from "../content/education.json";
 
 const { title = `${site.name} | ${site.title}`, description = site.description, current = "home" } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const hasOg = fs.existsSync("public" + services.ogImage);
+const ogUrl = new URL(services.ogImage, site.url).href;
+const isHome = Astro.url.pathname === "/";
+const a = services.analytics;
+const prod = !import.meta.env.DEV;
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.title,
+  url: site.url,
+  worksFor: { "@type": "Organization", name: (experience as any[])[0].org },
+  alumniOf: { "@type": "CollegeOrUniversity", name: (education as any[])[0].org },
+  sameAs: (socials as any[]).filter((s) => s.url && !s.url.startsWith("mailto:")).map((s) => s.url),
+};
 
 const vars = [
   `--bg:${theme.colors.bg}`,
@@ -27,16 +50,48 @@ const vars = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content={theme.colors.bg} />
-    <title>{title}</title>
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {hasOg && <meta property="og:image" content={ogUrl} />}
+    {hasOg && <meta property="og:image:width" content="1200" />}
+    {hasOg && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={hasOg ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {hasOg && <meta name="twitter:image" content={ogUrl} />}
+
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      // Failsafe: agar scripts load na hon to content chhupa na rahe
+      setTimeout(function () {
+        if (!window.__ready) document.documentElement.classList.add("revealed", "no-anim");
+      }, 9000);
+    </script>
+
+    {prod && a.provider === "goatcounter" && a.goatCounterCode && (
+      <script is:inline async data-goatcounter={`https://${a.goatCounterCode}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>
+    )}
+    {prod && a.provider === "cloudflare" && a.cloudflareToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: a.cloudflareToken })}></script>
+    )}
   </head>
   <body>
     <Loader />
     <a class="skip" href="#main">Skip to content</a>
     <Navbar current={current} />
     <main id="main"><slot /></main>
+    <Footer />
     <script>
       import Lenis from "lenis";
       import { ScrollTrigger } from "../scripts/gsap.js";
