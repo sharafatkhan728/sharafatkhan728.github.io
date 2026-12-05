@@ -1,20 +1,26 @@
 {
-  "status": "DRAFT: screenshots se likha gaya. Aap edit karke approve karoge.",
+  "status": "approved: text app ke apne description se liya gaya.",
   "name": "Quran Kalima",
   "tagline": "Learn the Quran word by word.",
   "playStoreUrl": "https://play.google.com/store/apps/details?id=com.qurankalima.app",
+  "supportEmail": "qurankalima@gmail.com",
   "intro": [
-    "Quran Kalima is a Quran-learning app that I developed. It combines a Mushaf-style reader with word-by-word meanings, vocabulary flashcards and progress tracking."
+    "Quran Kalima is a Quran vocabulary learning app designed to help you read the Quran with understanding. It combines word-by-word Quran reading with spaced-repetition flashcard learning, so you gradually build recognition of the words you encounter in the Book of Allah.",
+    "I developed the app and made it for Quran learners."
   ],
   "features": [
-    { "title": "Mushaf mode, light and dark", "text": "Read in a Mushaf-style layout with light and dark themes, keeping the original text formatting and word breaks." },
-    { "title": "Script styles and Quranic fonts", "text": "Switch between Standard and Ruq'ah scripts, and choose from several calligraphy styles and modern typefaces." },
-    { "title": "Word-by-word meanings", "text": "Meanings sit under each Arabic word, with colour-coded words that are easier to read." },
-    { "title": "Know it? Watch it fade.", "text": "Long-press a word you know to hide its meaning, and long-press again to bring it back." },
-    { "title": "Vocabulary you can sort", "text": "Swipe words into Known and Unknown, and see how many times each word appears in the Quran." },
-    { "title": "Flashcards", "text": "Practise with flashcards that show the root, the translation and a Quranic example. Swipe to mark a word Known or Unknown, with undo for the last swipe." },
-    { "title": "Morphology (Sarf)", "text": "Follow a word step by step from its root to its Quranic form." },
-    { "title": "Progress you can see", "text": "Track how much of the Quran's vocabulary you know, with session points, a coverage curve over time and a progress ring on every surah." }
+    { "title": "All 114 Surahs, word by word", "text": "Word-by-word meanings in Urdu, English and Hindi, plus full ayah translations (Tafheem-ul-Quran, Saheeh International, Maulana Azizul Haque)." },
+    { "title": "Card mode and Mushaf mode", "text": "Read in card mode or continuous Mushaf mode, with Juz, Manzil and Ruku navigation, bookmarks, favourite surahs and personal ayah notes." },
+    { "title": "Recitation (Qirat)", "text": "Ayah recitation by many reciters, with word highlighting and adjustable speed." },
+    { "title": "Grammar and morphology", "text": "Colour-coded grammar, root and morphology analysis for every word, Sarf (verb and noun forms) tables, and an Arabic grammar book with short lessons." },
+    { "title": "Spaced-repetition flashcards", "text": "Flashcards with Custom Cards for a chosen surah, ruku or ayah range, and an optional recall round." },
+    { "title": "Namaz tab", "text": "Duas and adhkar for inside and after prayer, with meanings and a tasbih counter." },
+    { "title": "Progress tracking", "text": "Daily goals, streaks with streak repair, achievements and shareable progress cards." },
+    { "title": "Optional Community", "text": "A leaderboard (global, country, city) with a weekly view." },
+    { "title": "Home-screen widgets", "text": "Flashcards, word of the day, ayah of the day, progress and leaderboard." },
+    { "title": "Themes and fonts", "text": "Light, Dark and AMOLED black themes, and several Arabic font styles." },
+    { "title": "Backup and restore", "text": "Back up your progress to your own Google Drive (hidden app folder) and restore it on other devices." },
+    { "title": "Works without an account", "text": "Reading, vocabulary and flashcards are available through Continue Without Login." }
   ],
   "screens": [
     { "file": "surah-fonts", "caption": "Surah, Juz and Manzil views with progress rings", "alt": "Surah list in light and dark themes" },

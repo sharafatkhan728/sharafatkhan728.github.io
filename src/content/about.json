@@ -1,9 +1,12 @@
 {
-  "status": "DRAFT, resume ke facts se likha gaya. Aap edit karke approve karoge.",
+  "status": "approved: resume se likha gaya, aapke kehne par. Kabhi bhi edit kar sakte ho.",
   "headline": "I design medical device components, then prove they hold up.",
   "paragraphs": [
-    "I'm a mechanical design engineer in medical device R&D, with about four years of work across new product development. I design sheet metal, plastic and machined parts, applying DFM/DFA, GD&T and tolerance stack-up analysis so that designs are practical to build and assemble.",
-    "I lead prototype builds, custom test fixtures and design validation, and I use ANSYS to study stress, fatigue life and radial recoil before parts reach the bench. My M.Tech in Materials Science at IIT Kanpur centred on the mechanical behavior of materials.",
-    "I work closely with manufacturing, quality and sourcing teams to carry a design from the first prototype build into volume production."
-  ]
+    "I'm a mechanical design engineer in medical device R&D with about four years of experience in product design and new product development. I work with Creo Parametric, SolidWorks and Siemens NX on sheet metal, plastic and machined parts, applying DFM/DFA, GD&T and tolerance stack-up analysis so that designs are practical to build and assemble.",
+    "I lead prototype development, custom test fixtures such as torsional fatigue setups, and design validation (V&V, PQ/OQ, DOE). I use ANSYS to study stress, fatigue life, foreshortening and radial recoil, and Minitab for capability and GR&R studies, so design decisions are backed by data.",
+    "My M.Tech in Materials Science & Engineering at IIT Kanpur focused on the mechanical behavior of materials. I also worked there as a teaching assistant, mentoring students on GD&T, technical drawings and CAD modeling.",
+    "I document designs through BOMs, validation reports and release packages in Teamcenter PLM, and I work with manufacturing, quality and sourcing teams to take a design from prototype builds to volume production.",
+    "Outside work, I developed Quran Kalima, a Quran vocabulary learning app that combines word-by-word reading with spaced-repetition flashcards."
+  ],
+  "link": { "text": "See Quran Kalima", "href": "/quran-kalima/" }
 }

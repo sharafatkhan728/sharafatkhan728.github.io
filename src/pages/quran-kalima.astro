@@ -3,6 +3,7 @@ import { Image, getImage } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Lightbox from "../components/Lightbox.astro";
 import k from "../content/kalima.json";
+import socials from "../content/socials.json";
 
 const logos = import.meta.glob("../assets/images/kalima-logo.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
 const logo: any = Object.values(logos)[0];
@@ -14,8 +15,9 @@ const screens = await Promise.all(
     ...s, src: byName[s.file], full: (await getImage({ src: byName[s.file], width: 1400, format: "webp" })).src,
   }))
 );
+const community = (socials as any[]).filter((s) => s.url && (s.group === "kalima" || s.alsoKalima) && !s.url.startsWith("mailto:"));
 ---
-<Base title="Quran Kalima | Sharafatulla Khan" current="kalima" description="Quran Kalima is a Quran-learning app developed by Sharafatulla Khan: Mushaf reader, word-by-word meanings, flashcards and progress tracking.">
+<Base title="Quran Kalima | Sharafatulla Khan" current="kalima" description="Quran Kalima is a Quran vocabulary learning app developed by Sharafatulla Khan: word-by-word reading, flashcards, grammar and progress tracking.">
   <div class="kp">
     <section class="top">
       <div class="container top-in">
@@ -43,17 +45,15 @@ const screens = await Promise.all(
       </div>
     </section>
 
-    <section class="shots">
-      <div class="container head">
-        <h2>Inside the app</h2>
-        {screens.length > 0 && (
+    {screens.length > 0 && (
+      <section class="shots">
+        <div class="container head">
+          <h2>Inside the app</h2>
           <div class="arrows">
             <button type="button" id="kt-prev" aria-label="Previous screenshots">Prev</button>
             <button type="button" id="kt-next" aria-label="Next screenshots">Next</button>
           </div>
-        )}
-      </div>
-      {screens.length > 0 ? (
+        </div>
         <div class="track" id="kt" tabindex="0" role="region" aria-label="App screenshots" data-lenis-prevent-wheel>
           {screens.map((s: any) => (
             <figure>
@@ -64,15 +64,33 @@ const screens = await Promise.all(
             </figure>
           ))}
         </div>
-      ) : (
-        <div class="container"><p class="devnote">Screenshots nahi mile. Zip ki 8 files src/assets/images/kalima/ mein rakho.</p></div>
-      )}
-    </section>
+      </section>
+    )}
+    {screens.length === 0 && import.meta.env.DEV && (
+      <div class="container"><p class="devnote">Preview only: screenshots nahi mile. Zip ki 8 files src/assets/images/kalima/ mein rakho. Live site par ye section chhupa rahega.</p></div>
+    )}
+
+    {community.length > 0 && (
+      <section class="follow">
+        <div class="container">
+          <h2>Follow Quran Kalima</h2>
+          <ul class="chips">
+            {community.map((s: any) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}
+          </ul>
+          <p class="mail">Support: <a href={`mailto:${k.supportEmail}`}>{k.supportEmail}</a></p>
+        </div>
+      </section>
+    )}
 
     <section class="end">
       <div class="container">
         <h2>Try it on your phone</h2>
         <a class="btn gold" href={k.playStoreUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+        <nav class="legal" aria-label="Quran Kalima policies">
+          <a href="/quran-kalima/privacy/">Privacy Policy</a>
+          <a href="/quran-kalima/terms/">Terms of Service</a>
+          <a href="/quran-kalima/support/">Support</a>
+        </nav>
       </div>
     </section>
   </div>
@@ -93,7 +111,7 @@ const screens = await Promise.all(
   .top :global(.logo) { width: min(220px, 55vw); height: auto; border-radius: 28px; box-shadow: 0 0 70px -12px var(--accent-kalima); }
   h1 { font-size: clamp(2.6rem, 9vw, 5.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--accent-kalimaGold); }
   .tag { margin: 1rem 0 0; font-family: var(--font-heading); font-size: clamp(1.15rem, 4vw, 1.6rem); }
-  .intro { margin: 1.2rem 0 0; color: #c3cddc; max-width: 56ch; }
+  .intro { margin: 1.2rem 0 0; color: #c3cddc; max-width: 60ch; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .top :global(.btn.gold), .end :global(.btn.gold) { background: var(--accent-kalimaGold); border-color: var(--accent-kalimaGold); color: #1a1405; font-weight: 600; }
   .top :global(.btn.gold:hover), .end :global(.btn.gold:hover) { box-shadow: 0 0 34px -4px var(--accent-kalimaGold); }
@@ -118,8 +136,18 @@ const screens = await Promise.all(
   .track :global(img) { width: 100%; height: auto; display: block; }
   figcaption { margin-top: 0.7rem; color: var(--muted); font-size: 0.9rem; }
 
+  .follow { padding: 4rem 0; border-top: 1px solid rgba(248, 208, 128, 0.18); }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.8rem 0 0; padding: 0; }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(248, 208, 128, 0.3); color: var(--text); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .chips a:hover { border-color: var(--accent-kalimaGold); color: var(--accent-kalimaGold); }
+  .mail { margin: 1.6rem 0 0; color: var(--muted); }
+  .mail a { color: var(--accent-kalimaGold); }
+
   .end { padding: 5rem 0 7rem; border-top: 1px solid rgba(248, 208, 128, 0.18); text-align: center; }
   .end h2 { margin-bottom: 1.8rem; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; margin-top: 3rem; }
+  .legal a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .legal a:hover { color: var(--accent-kalimaGold); }
 
   @media (min-width: 900px) {
     .top-in { grid-template-columns: auto 1fr; gap: 4rem; }

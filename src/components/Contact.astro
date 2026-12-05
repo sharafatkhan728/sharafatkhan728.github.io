@@ -2,8 +2,8 @@
 import socials from "../content/socials.json";
 import { services } from "../config/services.js";
 
-const primary = (socials as any[]).filter((s) => s.priority === "primary" && s.url);
-const more = (socials as any[]).filter((s) => s.priority === "more" && s.url);
+const primary = (socials as any[]).filter((s) => s.priority === "primary" && s.url && s.group !== "kalima");
+const more = (socials as any[]).filter((s) => s.priority === "more" && s.url && s.group !== "kalima");
 const isMail = (u: string) => u.startsWith("mailto:");
 const shown = (s: any) => (isMail(s.url) ? s.url.replace("mailto:", "") : s.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""));
 const hasForm = !!services.formKey;

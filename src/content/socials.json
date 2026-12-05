@@ -1,14 +1,15 @@
 [
-  { "name": "LinkedIn", "url": "https://www.linkedin.com/in/sharafatkhan728", "priority": "primary" },
-  { "name": "GitHub", "url": "https://github.com/sharafatkhan728", "priority": "primary" },
-  { "name": "Email", "url": "mailto:sharafatkhan728@gmail.com", "priority": "primary" },
-  { "name": "Instagram", "url": "", "priority": "more" },
-  { "name": "X", "url": "", "priority": "more" },
-  { "name": "YouTube", "url": "", "priority": "more" },
-  { "name": "WhatsApp", "url": "", "priority": "more" },
-  { "name": "Telegram", "url": "", "priority": "more" },
-  { "name": "Facebook", "url": "", "priority": "more" },
-  { "name": "Pinterest", "url": "", "priority": "more" },
-  { "name": "Snapchat", "url": "", "priority": "more" },
-  { "name": "Reddit", "url": "", "priority": "more" }
+  { "name": "LinkedIn", "url": "https://www.linkedin.com/in/sharafatkhan728", "priority": "primary", "group": "personal" },
+  { "name": "GitHub", "url": "https://github.com/sharafatkhan728", "priority": "primary", "group": "personal" },
+  { "name": "Email", "url": "mailto:sharafatkhan728@gmail.com", "priority": "primary", "group": "personal" },
+  { "name": "YouTube", "url": "https://youtube.com/@sharafatkhan728", "priority": "more", "group": "personal", "alsoKalima": true },
+  { "name": "X", "url": "https://x.com/Sharafat728", "priority": "more", "group": "personal" },
+  { "name": "Pinterest", "url": "", "priority": "more", "group": "personal" },
+  { "name": "Snapchat", "url": "", "priority": "more", "group": "personal" },
+  { "name": "Reddit", "url": "", "priority": "more", "group": "personal" },
+  { "name": "Instagram", "url": "https://www.instagram.com/qurankalima/", "priority": "more", "group": "kalima" },
+  { "name": "Facebook", "url": "https://www.facebook.com/QuranKalima", "priority": "more", "group": "kalima" },
+  { "name": "Telegram", "url": "https://t.me/qurankalima", "priority": "more", "group": "kalima" },
+  { "name": "WhatsApp channel: Quran Kalima", "url": "https://whatsapp.com/channel/0029VakzxcQKgsO1t79a3G3g", "priority": "more", "group": "kalima" },
+  { "name": "WhatsApp channel: Connect with Quran", "url": "https://whatsapp.com/channel/0029VagT7CP4yltTsVONRq42", "priority": "more", "group": "kalima" }
 ]

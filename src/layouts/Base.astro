@@ -30,7 +30,7 @@ const ld = {
   url: site.url,
   worksFor: { "@type": "Organization", name: (experience as any[])[0].org },
   alumniOf: { "@type": "CollegeOrUniversity", name: (education as any[])[0].org },
-  sameAs: (socials as any[]).filter((s) => s.url && !s.url.startsWith("mailto:")).map((s) => s.url),
+  sameAs: (socials as any[]).filter((s) => s.url && !s.url.startsWith("mailto:") && s.group !== "kalima").map((s) => s.url),
 };
 
 const vars = [
