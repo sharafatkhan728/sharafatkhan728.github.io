@@ -13,4 +13,5 @@ export const show = {
   gallery: dev || galleryFiles.length > 0,
   updates: dev || updates.length > 0,
 };
+
 export const counts = { projects: projects.length, research: research.length, gallery: galleryFiles.length, updates: updates.length };
