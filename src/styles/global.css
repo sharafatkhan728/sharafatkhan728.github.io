@@ -36,3 +36,16 @@ html { color-scheme: dark; }
 .no-anim .item .card { opacity: 1 !important; }
 .no-anim .spine i { transform: none !important; }
 input, textarea, select, button { font: inherit; }
+/* ---- Motion additions ---- */
+.js .rv { opacity: 0; transform: translateY(28px); }
+.no-anim .rv { opacity: 1 !important; transform: none !important; }
+.cursor-ring { position: fixed; top: 0; left: 0; z-index: 500; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid var(--accent-home); border-radius: 50%; pointer-events: none; opacity: 0; scale: 1; transition: opacity 0.3s, scale 0.3s, background-color 0.3s; }
+.cursor-ring.on { opacity: 0.55; }
+.cursor-ring.hot { scale: 1.7; opacity: 0.9; background-color: color-mix(in srgb, var(--accent-home) 14%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 260ms ease both vt-out; }
+  ::view-transition-new(root) { animation: 420ms ease both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+}

@@ -95,6 +95,7 @@ const vars = [
     <script>
       import Lenis from "lenis";
       import { ScrollTrigger } from "../scripts/gsap.js";
+      import "../scripts/motion.js";
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduce) {
         const lenis = new Lenis({ lerp: 0.1 });
