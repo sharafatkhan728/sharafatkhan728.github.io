@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import { site } from "../config/site.js";
 import about from "../content/about.json";
 import education from "../content/education.json";
@@ -12,6 +13,7 @@ const facts = [
   { k: "Working at", v: experience[0].org },
   { k: "Education", v: `${education[0].degree}, ${education[0].org}` },
   { k: "Field", v: site.field },
+  { k: "Languages", v: site.languages },
 ];
 ---
 <section id="about" class="sec about" data-section style="--c: var(--accent-about)">
@@ -22,7 +24,7 @@ const facts = [
       <div class="actions"><a class="btn" href={site.resumePath} download>Download resume</a>{(about as any).link && <a class="btn ghost" href={(about as any).link.href}>{(about as any).link.text}</a>}</div>
     </div>
     <aside class="facts">
-      {photo && <Image src={photo} alt="Sharafatulla Khan" width={640} class="photo" />}
+      {photo && <Image src={photo} alt="Sharafatulla Khan" width={900} quality={imageConfig.card.quality} class="photo" />}
       <dl>
         {facts.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}</dd></div>))}
       </dl>

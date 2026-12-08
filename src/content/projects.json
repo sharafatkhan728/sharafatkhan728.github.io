@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "slug": "steerable-catheters",
+    "title": "Steerable catheters for minimally invasive vascular surgery",
+    "summary": "A cardiac catheter with a passive flexible tube and an externally controlled steerable tip, so physicians can navigate intricate vascular pathways precisely with a minimally invasive procedure.",
+    "role": "Mechanical design, Sahajanand Medical Technologies",
+    "year": "2023 - Present",
+    "tags": ["Medical devices", "Catheters", "Design"],
+    "detail": true,
+    "details": [
+      "Steerable catheters are essential tools in minimally invasive vascular surgery. They allow physicians to navigate precisely through blood vessels, using flexible tips that can be controlled externally.",
+      "The catheter I work on combines a passive, flexible tubing section with a steerable section. This helps physicians reach target areas, perform interventions and deliver treatments while keeping the procedure minimally invasive."
+    ],
+    "highlights": [
+      "Passive flexible tubing combined with a steerable section",
+      "Externally controlled tip for precise navigation through vascular pathways",
+      "Designed for minimally invasive vascular procedures"
+    ]
+  },
+  {
+    "slug": "torsional-fatigue-fixture",
+    "title": "Fixture design for torsional fatigue testing of medical devices",
+    "summary": "Specialized fixtures that put devices such as stents, braided structures and catheters under torsional stress, simulating real use, so durability can be tested accurately and repeatably.",
+    "role": "Fixture design, Sahajanand Medical Technologies",
+    "year": "2023",
+    "tags": ["Fixture design", "Fatigue testing", "Stents"],
+    "detail": true,
+    "details": [
+      "This fixture design supports torsional fatigue testing of medical devices such as stents, braiding and catheters. It subjects the devices to torsional stress that simulates real-world usage.",
+      "The aim is accurate and repeatable testing, so that the durability and performance of a device under torsional fatigue can be assessed. That matters for evaluating its reliability in medical applications, and it is part of evaluating mechanical performance under cyclic loading."
+    ],
+    "highlights": [
+      "Custom test fixture for stents, braiding and catheters",
+      "Simulates real-world torsional loading",
+      "Built for accurate and repeatable tests"
+    ]
+  },
+  {
+    "slug": "pumping-piping-optimization",
+    "title": "Optimization of a pumping and piping system",
+    "summary": "Final-year B.E. project sponsored by a sugar factory, led by a team of four.",
+    "role": "Team leader",
+    "year": "2018 - 2019",
+    "tags": ["Piping design", "Mechanical analysis"],
+    "detail": false
+  },
+  {
+    "slug": "nanofluid-heat-exchanger",
+    "title": "Enhancement of heat transfer by nanofluid in a heat exchanger",
+    "summary": "Third-year B.E. project on improving heat transfer in a heat exchanger using nanofluids.",
+    "role": "B.E. project",
+    "year": "2018 - 2019",
+    "tags": ["Heat transfer", "Nanofluids"],
+    "detail": false
+  },
+  {
+    "slug": "python-projects",
+    "title": "Python data projects",
+    "summary": "Counting rainy days with NumPy and Pandas, checking COVID-19 vaccine availability by pincode with the CoWIN API, and a spelling-correction model built with TextBlob.",
+    "role": "Self-study",
+    "year": "2022",
+    "tags": ["Python", "Pandas", "Machine learning"],
+    "detail": false
+  }
+]

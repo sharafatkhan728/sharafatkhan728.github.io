@@ -1,11 +1,21 @@
 {
   "achievements": [
     { "id": "gate", "figure": { "prefix": "AIR ", "value": 224 }, "title": "GATE All-India Rank 224", "detail": "Mechanical/Materials Engineering", "date": "2020-03" },
-    { "id": "award", "title": "Award for resolving an industrial feed tank system issue", "detail": "B.Tech", "date": "2019" }
+    { "id": "award", "title": "Award for resolving an industrial feed tank system issue", "detail": "B.Tech", "date": "2019" },
+    { "id": "topper", "figureText": "Topper", "title": "Class topper in 3rd year", "detail": "B.E. Mechanical Engineering" },
+    { "id": "weightlifting", "figureText": "Runner-up", "title": "Runner-up in a weightlifting competition", "detail": "Sports" }
   ],
   "certifications": [
-    { "id": "pm-foundations", "title": "Project Management Foundations" },
-    { "id": "communication-foundations", "title": "Communication Foundations" },
-    { "id": "solidworks-course", "title": "Learn SolidWorks from Basic to Advanced & Turn 2D Sketches into 3D Models" }
+    { "id": "micro1-cad", "title": "Certified by micro1: CAD and Mechanical Design (AI interview)", "issuer": "micro1", "year": "2026" },
+    { "id": "six-sigma-white-belt", "title": "Six Sigma White Belt", "issuer": "The Council for Six Sigma Certification (CSSC)", "year": "May 2024" },
+    { "id": "solidworks-basic-to-advanced", "title": "Learn SolidWorks from Basic to Advanced", "issuer": "Eduonix Learning Solutions", "year": "Dec 2023" },
+    { "id": "solidworks-2d-to-3d", "title": "Turn 2D Sketches into 3D Models", "issuer": "Tutorialspoint", "year": "Dec 2023" },
+    { "id": "pm-foundations", "title": "Project Management Foundations", "issuer": "LinkedIn", "year": "Dec 2023" },
+    { "id": "applied-data-science-python", "title": "Applied Data Science with Python Specialization", "issuer": "Coursera", "year": "Oct 2022" },
+    { "id": "communication-foundations", "title": "Communication Foundations", "issuer": "LinkedIn", "year": "Oct 2022" },
+    { "id": "digital-body-language", "title": "Digital Body Language", "issuer": "LinkedIn", "year": "Oct 2022" },
+    { "id": "matlab", "title": "MATLAB", "year": "Mar 2022" },
+    { "id": "certified-data-scientist", "title": "Certified Data Scientist", "issuer": "One Stop Tech", "year": "Sep 2021" },
+    { "id": "python-intro", "title": "Introduction to Programming Using Python", "issuer": "Itronix Solution", "year": "Dec 2020" }
   ]
 }

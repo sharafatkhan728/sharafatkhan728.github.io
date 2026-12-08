@@ -3,20 +3,23 @@
     "id": "smt",
     "role": "Process Engineer - Research & Development (R&D)",
     "headline": "Mechanical Design Engineer (R&D)",
-    "org": "Sahajanand Medical Technology Ltd.",
+    "org": "Sahajanand Medical Technologies",
     "place": "Surat, Gujarat",
     "start": "2023-07",
     "end": "present",
     "points": [
-      "Lead mechanical component design and assemblies for New Product Development using Creo Parametric, SolidWorks and Siemens NX.",
+      "Lead mechanical design and assemblies for new medical devices, using Creo Parametric, SolidWorks, CATIA and Siemens NX.",
       "Apply DFM/DFA, GD&T and tolerance stack-up analysis; run capability and GR&R studies.",
-      "Lead prototype development, custom test fixtures and design validation (V&V, PQ/OQ/DOE).",
+      "Built a design iteration plan for prototyping and chose manufacturing processes using DFMEA.",
+      "Designed fixtures and Special Purpose Machines (SPM), in sheet metal and machined parts, for production automation.",
+      "Work with 5+ domestic and international vendors to improve manufacturing processes.",
+      "Lead prototype development, custom test fixtures and design validation (V&V, PQ/OQ, DOE).",
       "Run structural FEA in ANSYS for stress, fatigue life, foreshortening and radial recoil."
     ]
   },
   {
     "id": "ta",
-    "role": "Teaching Assistant",
+    "role": "Teaching Assistant and Senior Student Research Associate",
     "org": "Indian Institute of Technology (IIT) Kanpur",
     "place": "Kanpur, Uttar Pradesh",
     "start": "2021-06",
@@ -35,6 +38,17 @@
     "end": "2020-07",
     "points": [
       "Contributed to cross-functional product design sprints, application logic and technical troubleshooting."
+    ]
+  },
+  {
+    "id": "intern",
+    "role": "Project Intern",
+    "org": "Shreenath Mhaskoba Sakhar Karkhana Limited",
+    "place": "Pune district, Maharashtra",
+    "start": "2018-07",
+    "end": "2019-08",
+    "points": [
+      "Final-year project on optimizing the factory's pumping and piping system, as leader of a team of four."
     ]
   }
 ]

@@ -53,7 +53,7 @@ Urdu translation: Tafheem-ul-Quran by Sayyid Abul Ala Maududi, used with the per
 ## Your Choices
 
 - You can use most App features without signing in - your data then stays only on your device. Drive backup and the Community features need an account.
-- You can delete your account and cloud data anytime from the Profile screen, or via our Account Deletion page.
+- You can delete your account and cloud data anytime from the Profile screen, or via our [Account Deletion page](/quran-kalima-legal/delete-account.html).
 - You can control who sees you on the leaderboard from the Community settings.
 - You can stop the App's access to your Google Drive backup anytime from your Google Account settings.
 

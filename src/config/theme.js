@@ -15,6 +15,8 @@ export const theme = {
       research: "#6366F1",
       achievements: "#F59E0B",
       gallery: "#FB7185",
+      volunteering: "#34D399",
+      recommendations: "#FBBF24",
       updates: "#22D3EE",
       contact: "#22D3EE",
       kalima: "#2F9E4F", // logo ke green se thoda chamakdaar

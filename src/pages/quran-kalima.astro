@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import Base from "../layouts/Base.astro";
 import Lightbox from "../components/Lightbox.astro";
 import k from "../content/kalima.json";
@@ -12,7 +13,7 @@ const byName: Record<string, any> = {};
 Object.entries(shots).forEach(([p, m]) => { byName[(p.split("/").pop() ?? "").split(".")[0]] = m; });
 const screens = await Promise.all(
   (k.screens as any[]).filter((s) => byName[s.file]).map(async (s) => ({
-    ...s, src: byName[s.file], full: (await getImage({ src: byName[s.file], width: 1400, format: "webp" })).src,
+    ...s, src: byName[s.file], full: (await getImage({ src: byName[s.file], width: imageConfig.full.width, quality: imageConfig.full.quality, format: "webp" })).src,
   }))
 );
 const community = (socials as any[]).filter((s) => s.url && (s.group === "kalima" || s.alsoKalima) && !s.url.startsWith("mailto:"));
@@ -58,7 +59,7 @@ const community = (socials as any[]).filter((s) => s.url && (s.group === "kalima
           {screens.map((s: any) => (
             <figure>
               <button type="button" data-lightbox data-group="kalima" data-full={s.full} data-caption={s.caption} aria-label={`View screenshot: ${s.caption}`}>
-                <Image src={s.src} alt={s.alt} width={520} loading="lazy" />
+                <Image src={s.src} alt={s.alt} width={640} quality={imageConfig.thumb.quality} loading="lazy" />
               </button>
               <figcaption>{s.caption}</figcaption>
             </figure>
@@ -90,6 +91,7 @@ const community = (socials as any[]).filter((s) => s.url && (s.group === "kalima
           <a href="/quran-kalima/privacy/">Privacy Policy</a>
           <a href="/quran-kalima/terms/">Terms of Service</a>
           <a href="/quran-kalima/support/">Support</a>
+          <a href="/quran-kalima-legal/delete-account.html">Delete account</a>
         </nav>
       </div>
     </section>

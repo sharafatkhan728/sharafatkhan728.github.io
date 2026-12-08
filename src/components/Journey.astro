@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import { buildJourney, fmt, yearOf } from "../lib/journey.js";
 
 const items = buildJourney();
@@ -29,7 +30,7 @@ const accent: Record<string, string> = { work: "home", education: "education", m
               <div class="when"><span class="yr">{yearOf(it.start)}</span><span class="rng">{range}</span></div>
               <span class="node" aria-hidden="true"></span>
               <article class="card">
-                {img && <Image src={img} alt={it.title} width={720} class="shot" />}
+                {img && <Image src={img} alt={it.title} width={1000} quality={imageConfig.card.quality} class="shot" />}
                 <h3>{it.title}</h3>
                 {it.subtitle && <p class="sub">{it.subtitle}</p>}
                 <p class="org">{it.org}{it.place ? `, ${it.place}` : ""}</p>

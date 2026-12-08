@@ -1,12 +1,22 @@
 ---
+import { Image } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import updates from "../content/updates.json";
 import { show } from "../lib/sections.js";
 
+const imgs = import.meta.glob("../assets/images/updates/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const imageFor = (id: string) => {
+  const hit = Object.entries(imgs).find(([p]) => ((p.split("/").pop() ?? "").split(".")[0]) === id);
+  return hit ? (hit[1] as any) : null;
+};
 const empty = (updates as any[]).length === 0;
 const list: any[] = empty
   ? [{ date: "2026-01-01", title: "Update ka title yahan aayega", text: "Ek-do line mein batao kya naya hua.", template: true }]
   : [...(updates as any[])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-const fmtDate = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtDate = (d: string) =>
+  d.length === 7
+    ? new Date(d + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+    : new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 ---
 {show.updates && (
   <section id="updates" class="sec updates" data-section style="--c: var(--accent-updates)">
@@ -14,16 +24,20 @@ const fmtDate = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en
       <h2 class="sec-title">Latest updates</h2>
       {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/updates.json mein pehli post na ho. Guide: src/content/README.md</p>}
       <ol class="feed">
-        {list.map((u) => (
-          <li class={u.template ? "is-template" : ""}>
-            <time datetime={u.date}>{fmtDate(u.date)}</time>
-            <div>
-              <h3>{u.title}</h3>
-              {u.text && <p>{u.text}</p>}
-              {u.link && <a href={u.link} target="_blank" rel="noopener noreferrer">{u.linkLabel ?? "Read more"}</a>}
-            </div>
-          </li>
-        ))}
+        {list.map((u) => {
+          const pic = u.id ? imageFor(u.id) : null;
+          return (
+            <li class={u.template ? "is-template" : ""}>
+              <time datetime={u.date}>{fmtDate(u.date)}</time>
+              <div>
+                <h3>{u.title}</h3>
+                {u.text && <p>{u.text}</p>}
+                {pic && <Image src={pic} alt={u.title} width={1000} quality={imageConfig.card.quality} class="pic" />}
+                {u.link && <a href={u.link} target="_blank" rel="noopener noreferrer">{u.linkLabel || "Read more"}</a>}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </div>
   </section>
@@ -36,6 +50,7 @@ const fmtDate = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en
   time { color: var(--c); font-family: var(--font-heading); font-weight: 600; }
   h3 { font-size: clamp(1.15rem, 4vw, 1.5rem); font-weight: 600; line-height: 1.25; }
   p { margin: 0.6rem 0 0; color: #c3cddc; max-width: 62ch; }
+  .feed :global(.pic) { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 1.2rem; border-radius: 14px; }
   a { display: inline-block; margin-top: 0.8rem; color: var(--c); }
   .is-template { opacity: 0.75; }
   @media (min-width: 900px) { .feed li { grid-template-columns: 200px 1fr; gap: 2rem; } }

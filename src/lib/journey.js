@@ -19,6 +19,6 @@ export function buildJourney() {
   const items = [];
   education.forEach((e) => items.push({ id: e.id, kind: "education", start: e.start, end: e.end, title: e.degree, org: e.org, note: e.note }));
   experience.forEach((e) => items.push({ id: e.id, kind: "work", start: e.start, end: e.end, title: e.headline ?? e.role, subtitle: e.headline ? e.role : undefined, org: e.org, place: e.place, points: e.points }));
-  achievements.achievements.forEach((a) => items.push({ id: a.id, kind: "milestone", start: norm(a.date), end: null, title: a.title, org: a.detail }));
+  achievements.achievements.filter((a) => a.date).forEach((a) => items.push({ id: a.id, kind: "milestone", start: norm(a.date), end: null, title: a.title, org: a.detail }));
   return items.sort((a, b) => a.start.localeCompare(b.start));
 }

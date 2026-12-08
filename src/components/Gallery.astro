@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import captions from "../content/gallery.json";
 import { show } from "../lib/sections.js";
 
@@ -13,7 +14,7 @@ const entries = await Promise.all(
     const rel = p.split("/gallery/")[1];
     const parts = rel.split("/");
     const cat = parts.length > 1 ? parts[0] : "other";
-    const full = await getImage({ src: mod as any, width: 1600, format: "webp" });
+    const full = await getImage({ src: mod as any, width: imageConfig.full.width, quality: imageConfig.full.quality, format: "webp" });
     return { rel, cat, src: mod as any, full: full.src, caption: capMap[rel] ?? "" };
   })
 );
@@ -35,7 +36,7 @@ const empty = entries.length === 0;
             {entries.map((e) => (
               <figure class="g-item" data-cat={e.cat}>
                 <button type="button" data-lightbox data-group="gallery" data-full={e.full} data-caption={e.caption} aria-label={e.caption ? `View photo: ${e.caption}` : "View photo"}>
-                  <Image src={e.src} alt={e.caption || "Gallery photo"} width={800} loading="lazy" />
+                  <Image src={e.src} alt={e.caption || "Gallery photo"} width={1000} quality={imageConfig.thumb.quality} loading="lazy" />
                 </button>
                 {e.caption && <figcaption>{e.caption}</figcaption>}
               </figure>

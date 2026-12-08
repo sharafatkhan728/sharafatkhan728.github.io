@@ -4,12 +4,12 @@
   { "name": "Email", "url": "mailto:sharafatkhan728@gmail.com", "priority": "primary", "group": "personal" },
   { "name": "YouTube", "url": "https://youtube.com/@sharafatkhan728", "priority": "more", "group": "personal", "alsoKalima": true },
   { "name": "X", "url": "https://x.com/Sharafat728", "priority": "more", "group": "personal" },
-  { "name": "Pinterest", "url": "", "priority": "more", "group": "personal" },
-  { "name": "Snapchat", "url": "", "priority": "more", "group": "personal" },
-  { "name": "Reddit", "url": "", "priority": "more", "group": "personal" },
   { "name": "Instagram", "url": "https://www.instagram.com/qurankalima/", "priority": "more", "group": "kalima" },
   { "name": "Facebook", "url": "https://www.facebook.com/QuranKalima", "priority": "more", "group": "kalima" },
   { "name": "Telegram", "url": "https://t.me/qurankalima", "priority": "more", "group": "kalima" },
+  { "name": "Reddit", "url": "https://www.reddit.com/u/QuranKalima/s/WMPzRbNWxc", "priority": "more", "group": "kalima" },
+  { "name": "Snapchat", "url": "https://www.snapchat.com/add/qurankalima?share_id=hOAsJWVMVc4&locale=en-IN", "priority": "more", "group": "kalima" },
+  { "name": "Pinterest", "url": "https://pin.it/3eBOdult6", "priority": "more", "group": "kalima" },
   { "name": "WhatsApp channel: Quran Kalima", "url": "https://whatsapp.com/channel/0029VakzxcQKgsO1t79a3G3g", "priority": "more", "group": "kalima" },
   { "name": "WhatsApp channel: Connect with Quran", "url": "https://whatsapp.com/channel/0029VagT7CP4yltTsVONRq42", "priority": "more", "group": "kalima" }
 ]

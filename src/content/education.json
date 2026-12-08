@@ -12,13 +12,15 @@
     "degree": "B.E. - Mechanical Engineering",
     "org": "JSPM Imperial College of Engineering & Research, Pune",
     "start": "2016-08",
-    "end": "2019-06"
+    "end": "2019-06",
+    "note": "First class with distinction."
   },
   {
     "id": "diploma",
     "degree": "Diploma - Mechanical Engineering",
     "org": "Government Polytechnic Yavatmal, Maharashtra",
     "start": "2013-06",
-    "end": "2016-07"
+    "end": "2016-07",
+    "note": "First class with distinction."
   }
 ]

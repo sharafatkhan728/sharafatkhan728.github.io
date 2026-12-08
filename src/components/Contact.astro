@@ -24,6 +24,11 @@ const hasForm = !!services.formKey;
         ))}
       </ul>
 
+      <div class="card-actions">
+        <a class="btn" href="/sharafat-khan.vcf" download>Save my contact</a>
+        <figure class="qr"><img src="/qr.svg" alt="QR code that opens this website" width="112" height="112" loading="lazy" /><figcaption>Scan to open this site</figcaption></figure>
+      </div>
+
       {more.length > 0 && (
         <div class="more">
           <p class="more-t">Also find me on</p>
@@ -92,6 +97,9 @@ const hasForm = !!services.formKey;
   .k { font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; }
   .v { color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; text-align: right; }
   .more { margin-top: 2rem; }
+  .card-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; }
+  .qr { margin: 0; display: flex; align-items: center; gap: 0.9rem; color: var(--muted); font-size: 0.9rem; }
+  .qr img { background: #fff; padding: 6px; border-radius: 10px; }
   .more-t { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem; }
   .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
   .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(230, 237, 247, 0.16); text-decoration: none; color: var(--muted); transition: color 0.2s, border-color 0.2s; }

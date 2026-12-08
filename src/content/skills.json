@@ -1,14 +1,18 @@
 [
   {
     "group": "CAD & Mechanical Design",
-    "items": ["Creo Parametric", "SolidWorks", "Siemens NX", "CATIA", "AutoCAD", "Sheet Metal", "Plastic Part Design", "Machined Components", "Enclosure Design", "BOM"]
+    "items": ["Creo Parametric", "SolidWorks", "Siemens NX", "CATIA", "AutoCAD", "FreeCAD", "Sheet Metal", "Plastic Part Design", "Injection Molding", "Machined Components", "Enclosure Design", "Fixture Design", "Special Purpose Machines (SPM)", "3D Printing", "BOM"]
   },
   {
     "group": "Engineering & NPD",
-    "items": ["New Product Development", "DFM/DFA", "GD&T", "Tolerance Stack-Up", "Prototype Development", "Design Validation (V&V)", "DFMEA/PFMEA", "DOE", "Lean Manufacturing"]
+    "items": ["New Product Development", "DFM/DFA", "GD&T", "Tolerance Stack-Up", "Prototype Development", "Design Validation (V&V)", "DFMEA/PFMEA", "DFSS", "DOE", "Root Cause Analysis", "Lean Manufacturing", "Six Sigma White Belt", "Project Management"]
   },
   {
     "group": "Simulation, PLM & Tools",
-    "items": ["ANSYS (FEA)", "Structural & Flow Simulation", "Teamcenter (PLM)", "Engineering Change Management", "SAP", "Minitab", "MATLAB", "ISO 13485", "ASTM Standards"]
+    "items": ["ANSYS (FEA)", "CFD", "Teamcenter (PLM)", "Agile PLM", "Engineering Change Management", "SAP", "Minitab", "MATLAB", "Python", "Origin", "Microsoft Office", "ISO 13485", "ISO 9001", "ASTM / ASME Standards"]
+  },
+  {
+    "group": "Materials & Medical Devices",
+    "items": ["Materials Science", "Biomaterials", "Biomedical Engineering", "Medical Devices", "Mechanical Testing", "Material Selection", "Biotechnology", "Orthopedics"]
   }
 ]

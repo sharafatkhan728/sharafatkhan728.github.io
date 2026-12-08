@@ -33,7 +33,7 @@ if (!reduce) {
     ".edu .card", ".ach .cards .card", ".certs-title", ".certs li",
     ".work .card", ".research .rows > li", ".updates .feed > li", ".gallery .g-item",
     ".contact .links li", ".contact .more", ".contact .form", ".skills .tabs",
-    ".teaser .in", ".feat li", ".follow .chips li",
+    ".teaser .in", ".feat li", ".follow .chips li", ".vol .card", ".reco .card",
   ].join(", ");
   document.querySelectorAll(sel).forEach((el) => el.classList.add("rv"));
   if (document.querySelector(".rv")) {

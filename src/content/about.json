@@ -1,12 +1,12 @@
 {
-  "status": "approved: resume se likha gaya, aapke kehne par. Kabhi bhi edit kar sakte ho.",
+  "status": "approved: resume aur LinkedIn se likha gaya, aapke kehne par. Kabhi bhi edit kar sakte ho.",
   "headline": "I design medical device components, then prove they hold up.",
   "paragraphs": [
-    "I'm a mechanical design engineer in medical device R&D with about four years of experience in product design and new product development. I work with Creo Parametric, SolidWorks and Siemens NX on sheet metal, plastic and machined parts, applying DFM/DFA, GD&T and tolerance stack-up analysis so that designs are practical to build and assemble.",
-    "I lead prototype development, custom test fixtures such as torsional fatigue setups, and design validation (V&V, PQ/OQ, DOE). I use ANSYS to study stress, fatigue life, foreshortening and radial recoil, and Minitab for capability and GR&R studies, so design decisions are backed by data.",
-    "My M.Tech in Materials Science & Engineering at IIT Kanpur focused on the mechanical behavior of materials. I also worked there as a teaching assistant, mentoring students on GD&T, technical drawings and CAD modeling.",
+    "I'm a mechanical design engineer in medical device R&D. I work on devices such as stents, TAVI/TAVR, cerebral protection devices, steerable catheters and balloon assemblies, designing parts in Creo Parametric, SolidWorks, CATIA and Siemens NX, and applying DFM/DFA, GD&T and tolerance stack-up analysis so that designs are practical to build and assemble.",
+    "I lead prototype development, custom test fixtures and design validation (V&V, PQ/OQ, DOE), design fixtures and special purpose machines for production automation, and work with 5+ domestic and international vendors on manufacturing. ANSYS guides my decisions on stress, fatigue life, foreshortening and radial recoil, and Minitab on capability and GR&R.",
+    "My M.Tech in Materials Science & Engineering at IIT Kanpur focused on the mechanical behavior of materials. I also worked there as a teaching assistant and senior student research associate, mentoring students on GD&T, technical drawings and CAD modeling.",
     "I document designs through BOMs, validation reports and release packages in Teamcenter PLM, and I work with manufacturing, quality and sourcing teams to take a design from prototype builds to volume production.",
-    "Outside work, I developed Quran Kalima, a Quran vocabulary learning app that combines word-by-word reading with spaced-repetition flashcards."
+    "Beyond engineering, I developed Quran Kalima, a Quran vocabulary learning app that combines word-by-word reading with spaced-repetition flashcards."
   ],
   "link": { "text": "See Quran Kalima", "href": "/quran-kalima/" }
 }

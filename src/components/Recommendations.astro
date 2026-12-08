@@ -1,0 +1,36 @@
+---
+import recs from "../content/recommendations.json";
+import { show } from "../lib/sections.js";
+
+const empty = (recs as any[]).length === 0;
+const list: any[] = empty
+  ? [{ quote: "Yahan kisi senior, professor ya colleague ki 2-3 line ki recommendation aayegi.", name: "Naam", role: "Pad", org: "Sanstha", template: true }]
+  : (recs as any[]);
+---
+{show.recommendations && (
+  <section id="recommendations" class="sec reco" data-section style="--c: var(--accent-recommendations)">
+    <div class="container">
+      <h2 class="sec-title">What colleagues say</h2>
+      {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/recommendations.json mein pehli recommendation na ho (unki permission se). Fields: quote, name, role, org.</p>}
+      <div class="cards">
+        {list.map((r) => (
+          <figure class={`card${r.template ? " is-template" : ""}`}>
+            <blockquote><p>{r.quote}</p></blockquote>
+            <figcaption><strong>{r.name}</strong>{[r.role, r.org].filter(Boolean).length > 0 && <span>{[r.role, r.org].filter(Boolean).join(", ")}</span>}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .cards { display: grid; gap: 1rem; margin-top: 3rem; }
+  .card { margin: 0; padding: 1.8rem 1.6rem; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid rgba(230, 237, 247, 0.08); border-left: 3px solid var(--c); }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-size: clamp(1.05rem, 3.8vw, 1.25rem); line-height: 1.5; color: var(--text); }
+  figcaption { margin-top: 1.2rem; display: grid; gap: 0.2rem; }
+  figcaption span { color: var(--muted); font-size: 0.92rem; }
+  .is-template { opacity: 0.75; border-style: dashed; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+</style>

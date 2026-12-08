@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { site } from "../config/site.js";
+import { imageConfig } from "../config/images.js";
 import StatStrip from "./StatStrip.astro";
 import Hero3D from "./Hero3D.astro";
 
@@ -11,7 +12,7 @@ const [first, ...rest] = site.name.split(" ");
 <section id="home" class="hero" data-section style={`--focus: ${site.heroFocus ?? "50% 30%"}`}>
   <div class="hero-media">
     {hero ? (
-      <Image src={hero} alt="Portrait of Sharafatulla Khan" widths={[480, 768, 1100, 1600]} sizes="100vw" format="webp" quality={72} loading="eager" fetchpriority="high" />
+      <Image src={hero} alt="Portrait of Sharafatulla Khan" widths={imageConfig.hero.widths} sizes="100vw" format="webp" quality={imageConfig.hero.quality} loading="eager" fetchpriority="high" />
     ) : (
       <div class="hero-fallback"></div>
     )}

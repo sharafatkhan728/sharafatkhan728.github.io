@@ -1,0 +1,40 @@
+---
+import volunteering from "../content/volunteering.json";
+import { show } from "../lib/sections.js";
+
+const empty = (volunteering as any[]).length === 0;
+const list: any[] = empty
+  ? [{ org: "Sanstha ka naam", role: "Aapki bhumika", period: "2024 - Present", summary: "Kya kaam kiya, ek-do line mein." }]
+  : (volunteering as any[]);
+---
+{show.volunteering && (
+  <section id="volunteering" class="sec vol" data-section style="--c: var(--accent-volunteering)">
+    <div class="container">
+      <h2 class="sec-title">Volunteering</h2>
+      {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/volunteering.json mein entry na ho.</p>}
+      <ul class="cards">
+        {list.map((v) => (
+          <li class="card">
+            <p class="period">{v.period}</p>
+            <h3>{v.role}</h3>
+            <p class="org">{v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer">{v.org}</a> : v.org}</p>
+            <p class="sum">{v.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .cards { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 1rem; }
+  .card { padding: 1.6rem 1.5rem; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid rgba(230, 237, 247, 0.08); border-top: 2px solid var(--c); transition: border-color 0.3s, box-shadow 0.3s; }
+  .card:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 30px -12px var(--c); }
+  .period { margin: 0 0 0.9rem; color: var(--c); font-family: var(--font-heading); font-weight: 600; }
+  h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+  .org { margin: 0.5rem 0 0; }
+  .org a { color: var(--text); text-underline-offset: 3px; }
+  .org a:hover { color: var(--c); }
+  .sum { margin: 0.9rem 0 0; color: #c3cddc; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+</style>

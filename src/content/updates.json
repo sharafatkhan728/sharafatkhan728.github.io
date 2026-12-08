@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "micro1-cad",
+    "date": "2026-09",
+    "title": "Certified by micro1 in CAD and mechanical design",
+    "text": "I completed micro1's AI interview process, which focused on CAD and mechanical engineering: SolidWorks, FreeCAD, sheet-metal design, manufacturability, parametric modeling and GD&T. What I valued most is that it tested how I approach real engineering problems (design intent, manufacturing constraints and tolerances) rather than just CAD commands.",
+    "link": "",
+    "linkLabel": "Read more"
+  }
+]

@@ -1,5 +1,5 @@
 // NAVIGATION: menu ke items yahin se badlenge.
-// Khaali sections (Work, Research, Gallery, Updates) live menu se apne aap chhup jate hain.
+// Khaali sections live menu se apne aap chhup jate hain.
 import { show } from "../lib/sections.js";
 
 const raw = {
@@ -16,6 +16,8 @@ const raw = {
     { id: "education", label: "Education", href: "/#education" },
     { id: "research", label: "Research", href: "/#research" },
     { id: "achievements", label: "Achievements", href: "/#achievements" },
+    { id: "volunteering", label: "Volunteering", href: "/#volunteering" },
+    { id: "recommendations", label: "Recommendations", href: "/#recommendations" },
     { id: "gallery", label: "Gallery", href: "/#gallery" },
     { id: "updates", label: "Updates", href: "/#updates" },
   ],
@@ -29,6 +31,8 @@ const raw = {
     { id: "skills", label: "Skills", href: "/#skills" },
     { id: "research", label: "Research", href: "/#research" },
     { id: "achievements", label: "Achievements", href: "/#achievements" },
+    { id: "volunteering", label: "Volunteering", href: "/#volunteering" },
+    { id: "recommendations", label: "Recommendations", href: "/#recommendations" },
     { id: "gallery", label: "Gallery", href: "/#gallery" },
     { id: "updates", label: "Updates", href: "/#updates" },
     { id: "kalima", label: "Quran Kalima", href: "/quran-kalima/" },

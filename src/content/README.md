@@ -68,3 +68,15 @@ WhatsApp: https://wa.me/91XXXXXXXXXX   Telegram: https://t.me/username
 ## src/config/services.js  (form, analytics)
 formKey          = Web3Forms access key. Khaali = form nahi dikhega.
 analytics.provider = "goatcounter" (code bharo) ya "cloudflare" (token bharo) ya "none".
+
+## recommendations.json
+[ { "quote": "2-3 line", "name": "Naam", "role": "Pad", "org": "Sanstha" } ]   (khaali = section chhupa rahega)
+
+## volunteering.json
+{ "org", "role", "period", "summary", "url" }
+
+## updates photo
+src/assets/images/updates/<id>.jpg   (id: updates.json ki entry ka "id", jaise micro1-cad)
+
+## vCard phone
+src/config/site.js mein phone: "+91..." bharo to Save my contact mein number aayega.
