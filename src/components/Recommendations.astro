@@ -1,24 +1,38 @@
 ---
+import { Image } from "astro:assets";
+import { imageConfig } from "../config/images.js";
 import recs from "../content/recommendations.json";
 import { show } from "../lib/sections.js";
 
-const empty = (recs as any[]).length === 0;
-const list: any[] = empty
-  ? [{ quote: "Yahan kisi senior, professor ya colleague ki 2-3 line ki recommendation aayegi.", name: "Naam", role: "Pad", org: "Sanstha", template: true }]
-  : (recs as any[]);
+const dev = import.meta.env.DEV;
+const list: any[] = (recs as any[]).filter((r) => dev || !r.draft);
+const imgs = import.meta.glob("../assets/images/recommendations/*.{jpg,jpeg,png,webp}", { eager: true, import: "default" });
+const photoFor = (id: string) => {
+  const hit = Object.entries(imgs).find(([p]) => ((p.split("/").pop() ?? "").split(".")[0]) === id);
+  return hit ? (hit[1] as any) : null;
+};
 ---
 {show.recommendations && (
   <section id="recommendations" class="sec reco" data-section style="--c: var(--accent-recommendations)">
     <div class="container">
       <h2 class="sec-title">What colleagues say</h2>
-      {empty && <p class="devnote">Preview only: ye section live site par tab tak nahi dikhega jab tak src/content/recommendations.json mein pehli recommendation na ho (unki permission se). Fields: quote, name, role, org.</p>}
+      {list.some((r) => r.draft) && <p class="devnote">Preview only: "draft": true wali recommendations live site par nahi dikhti. Asli text, photo (src/assets/images/recommendations/&lt;id&gt;.jpg) aur LinkedIn daalkar "draft": true hata dein.</p>}
       <div class="cards">
-        {list.map((r) => (
-          <figure class={`card${r.template ? " is-template" : ""}`}>
-            <blockquote><p>{r.quote}</p></blockquote>
-            <figcaption><strong>{r.name}</strong>{[r.role, r.org].filter(Boolean).length > 0 && <span>{[r.role, r.org].filter(Boolean).join(", ")}</span>}</figcaption>
-          </figure>
-        ))}
+        {list.map((r) => {
+          const pic = r.id ? photoFor(r.id) : null;
+          return (
+            <figure class={`card${r.draft ? " is-template" : ""}`}>
+              <blockquote><p>{r.quote}</p></blockquote>
+              <figcaption>
+                {pic && <Image src={pic} alt={r.name} width={160} quality={imageConfig.thumb.quality} class="ava" />}
+                <span class="who">
+                  <strong>{r.linkedin ? <a href={r.linkedin} target="_blank" rel="noopener noreferrer">{r.name}</a> : r.name}</strong>
+                  {[r.role, r.org].filter(Boolean).length > 0 && <span>{[r.role, r.org].filter(Boolean).join(", ")}</span>}
+                </span>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -29,8 +43,12 @@ const list: any[] = empty
   .card { margin: 0; padding: 1.8rem 1.6rem; border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid rgba(230, 237, 247, 0.08); border-left: 3px solid var(--c); }
   blockquote { margin: 0; }
   blockquote p { margin: 0; font-size: clamp(1.05rem, 3.8vw, 1.25rem); line-height: 1.5; color: var(--text); }
-  figcaption { margin-top: 1.2rem; display: grid; gap: 0.2rem; }
-  figcaption span { color: var(--muted); font-size: 0.92rem; }
+  figcaption { margin-top: 1.2rem; display: flex; align-items: center; gap: 0.9rem; }
+  figcaption :global(.ava) { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+  .who { display: grid; gap: 0.2rem; }
+  .who span { color: var(--muted); font-size: 0.92rem; }
+  .who a { color: var(--text); text-underline-offset: 3px; }
+  .who a:hover { color: var(--c); }
   .is-template { opacity: 0.75; border-style: dashed; }
   @media (min-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
 </style>

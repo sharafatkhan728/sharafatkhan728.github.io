@@ -1,1 +1,5 @@
-[]
+[
+  { "id": "rec1", "draft": true, "quote": "Yahan unki baat (2-3 line) paste karein.", "name": "Naam 1", "role": "Designation", "org": "Company ya Institute", "linkedin": "https://www.linkedin.com/in/username1" },
+  { "id": "rec2", "draft": true, "quote": "Yahan unki baat (2-3 line) paste karein.", "name": "Naam 2", "role": "Designation", "org": "Company ya Institute", "linkedin": "https://www.linkedin.com/in/username2" },
+  { "id": "rec3", "draft": true, "quote": "Yahan unki baat (2-3 line) paste karein.", "name": "Naam 3", "role": "Designation", "org": "Company ya Institute", "linkedin": "https://www.linkedin.com/in/username3" }
+]

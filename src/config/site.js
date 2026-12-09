@@ -9,7 +9,7 @@ export const site = {
   url: "https://sharafatkhan728.github.io",
   location: "Surat, Gujarat",
   languages: "English, Hindi, Marathi, Urdu, Arabic",
-  phone: "", // vCard mein number chahiye to yahan "+91..." likho
+  phone: "+917768043899", // vCard mein number chahiye to yahan "+91..." likho
   heroFocus: "65% 20%", // photo ka kaunsa hissa dikhe (x% y%)
   hero3d: true, // 3D model band karna ho to false
   resumePath: "/resume/Sharafat_Resume.pdf",
