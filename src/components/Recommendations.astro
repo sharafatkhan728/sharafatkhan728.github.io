@@ -15,7 +15,7 @@ const photoFor = (id: string) => {
 {show.recommendations && (
   <section id="recommendations" class="sec reco" data-section style="--c: var(--accent-recommendations)">
     <div class="container">
-      <h2 class="sec-title">What colleagues say</h2>
+      <h2 class="sec-title">What my professor, mentors, and colleagues say</h2>
       {list.some((r) => r.draft) && <p class="devnote">Preview only: "draft": true wali recommendations live site par nahi dikhti. Asli text, photo (src/assets/images/recommendations/&lt;id&gt;.jpg) aur LinkedIn daalkar "draft": true hata dein.</p>}
       <div class="cards">
         {list.map((r) => {
