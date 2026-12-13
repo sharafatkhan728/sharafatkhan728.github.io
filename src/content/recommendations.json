@@ -2,7 +2,6 @@
 [
   {
     "id": "rec1",
-    "draft": true,
     "quote": "Yahan unki baat (2-3 line) paste karein.",
     "name": "Sarfraz Nawaz Khan",
     "role": "Director",
@@ -11,7 +10,6 @@
   },
   {
     "id": "rec2",
-    "draft": true,
     "quote": "Heartiest congratulations, my dear, on developing a Quran-based application! This is truly a wonderful and noble initiative. May Allah accept your efforts, make this application a source of guidance and knowledge for people, and grant you immense rewards (Ajr-e-Azeem). May this initiative spread the light of the Holy Quran far and wide. Ameen! 🤲",
     "name": "Ishteyaque Husain",
     "role": "Professor",
@@ -19,7 +17,6 @@
   },
   {
     "id": "rec3",
-    "draft": true,
     "quote": "To Whom It May Concern,\n\nI highly recommend Sharafatulla Khan for any future opportunities he may pursue. As a Process Engineer at Sahajanand Medical Technology, Surat, I have had the privilege of working closely with Sharafatulla. Throughout his tenure, he consistently demonstrated exceptional research skills and problem-solving techniques that significantly contributed to our team's success.\n\nOne of Sharafatulla's notable strengths is his proficiency in CAD engineering design, particularly in SolidWorks. His ability to translate complex concepts into precise and innovative designs has been invaluable to our projects, resulting in streamlined processes and improved efficiency.\n\nIn addition to his technical expertise, Sharafatulla possesses outstanding communication skills. He effectively communicates ideas, collaborates with team members, and builds strong working relationships. His persuasive communication and negotiation skills have facilitated successful outcomes, even in challenging situations.\n\nI wholeheartedly recommend Sharafatulla Khan and am confident that he will continue to thrive and succeed in his future endeavours. His dedication, professionalism, and aptitude for problem-solving make him an asset to any organization.\n\nPlease feel free to contact me for further information.\n\nSincerely,",
     "name": "Harshit Singh Chauhan",
     "role": "Senior Engineer",
